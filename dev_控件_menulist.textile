@@ -1,6 +1,6 @@
 1.xul中直接把数据填充
 
-`<menulist wsm_persist="true" id="server.socketType"
+<pre><code><menulist wsm_persist="true" id="server.socketType"
                       oncommand="secureSelect();">
               <menupopup id="server.socketTypePopup">
                 <menuitem value="0" label="&connectionSecurityType-0.label;"/>
@@ -11,7 +11,7 @@
                           hidefor="nntp"/>
                 <menuitem value="3" label="&connectionSecurityType-3.label;"/>
               </menupopup>
-            </menulist>`
+            </menulist></code></pre>
 
 2.动态加入数据，并默认选中第一个
 
@@ -26,5 +26,4 @@ domainctrl.selectedIndex = 0;
 
 获取选中的值 ：
 var seldomain = document.getElementById("domain.name").value;
-
 
