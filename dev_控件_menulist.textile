@@ -15,7 +15,7 @@
 
 2.动态加入数据，并默认选中第一个
 
-<menulist wsm_persist="true" id="domain.name" hidden="true"
+<pre><code><menulist wsm_persist="true" id="domain.name" hidden="true"
                       oncommand="gEmailConfigWizard.domainSelect();">
                         </menulist>
 
@@ -26,4 +26,4 @@ domainctrl.selectedIndex = 0;
 
 获取选中的值 ：
 var seldomain = document.getElementById("domain.name").value;
-
+</code></pre>
