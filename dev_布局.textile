@@ -1,0 +1,39 @@
+1.grid内布局的控制
+
+<pre><code><grid id="initialSettings">
+              <columns>
+                  <column/>
+                  <column flex="1"/>
+                  <column/>
+              </columns>
+          
+                  <row align="center" id="mail">
+		  <!--第1列 -->
+                      <label accesskey="&email.accesskey;"
+                             class="autoconfigLabel"
+                             value="&email.label;"
+                             control="email"/>
+		 <!--hbox里的都做为第2列 -->
+                      <hbox>
+                      <textbox id="email" flex="1"  <!--flex=1在domain.name不显示时填充整个列 -->
+                               height="26"
+                               class="padded uri-element"
+                               placeholder="&email.placeholder;"
+                               oninput="gEmailConfigWizard.onInputEmail();"
+                               onblur="gEmailConfigWizard.onBlurEmail();"/>
+                                <menulist wsm_persist="true" id="domain.name" hidden="true"
+                      oncommand="gEmailConfigWizard.domainSelect();">
+                        </menulist>
+                      </hbox>
+		       <!--下一个hbox里的都做为第3列 -->
+                      <hbox>
+                        
+                          <image id="emailerroricon"
+                                 hidden="true"
+                                 class="warningicon"/>
+                          <description id="emailerror" class="errordescription" hidden="true"/>
+                      </hbox>
+                  </row>
+                 
+              </rows>
+          </grid></code></pre>
