@@ -1,7 +1,6 @@
 1.密码管理过期的账号(即已删除的账号)也能读取出来
 
-`
-let passwordmanager = Cc["@mozilla.org/login-manager;1"].getService(Ci.nsILoginManager);
+`let passwordmanager = Cc["@mozilla.org/login-manager;1"].getService(Ci.nsILoginManager);
     let logins = passwordmanager.getAllLogins();
     let fullEmail;
     let username;
