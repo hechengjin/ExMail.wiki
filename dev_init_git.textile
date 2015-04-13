@@ -16,3 +16,7 @@ id_rsa
 然后，点"Add SSH Key"，填上任意Title，在Key文本框里粘贴 
 
 id_rsa.pub
+
+5.切换到指定目录，clone源码
+cd /e/ExMailsrc
+git clone https://github.com/hechengjin/ExMail.git
