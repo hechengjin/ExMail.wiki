@@ -10,10 +10,13 @@ let fullinfo = "[";
         fullinfo += ( "'" + server.rootFolder.prettyName +"'" + ",");        
 //获取identity 
 
-       var identity = identities.GetElementAt(j).QueryInterface(Components.interfaces.nsIMsgIdentity);
+       var identities = account.identities;
+        for (var j = 0; j < identities.Count(); ++j) {
+            var identity = identities.GetElementAt(j).QueryInterface(Components.interfaces.nsIMsgIdentity);
             if (identity.email == emailAddress)
                 return identity;
         }  
+ 
  }
       
      fullinfo += "],";`
