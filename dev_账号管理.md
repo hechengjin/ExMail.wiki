@@ -1,7 +1,9 @@
 1.获取所有账号的完整邮箱
 
-`let fullinfo = "[";
+let fullinfo = "[";
+
     let accountmanager = Cc["@mozilla.org/messenger/account-manager;1"].getService(Ci.nsIMsgAccountManager);
+
     for (let i = 0; i < accountmanager.accounts.Count(); i++){
         var account = accountmanager.accounts.GetElementAt(i).QueryInterface(Components.interfaces.nsIMsgAccount);
         var server = account.incomingServer;
