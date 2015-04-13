@@ -1,0 +1,18 @@
+1.wsm_persist 
+
+<pre><code><menulist id="server.authMethod"
+                      wsm_persist="true"
+                      preftype="int" type="number"
+                      prefstring="mail.server.%serverkey%.authMethod">
+              <menupopup id="server.authMethodPopup">
+                <menuitem id="authMethod-no" value="1"/>
+                <menuitem id="authMethod-old" value="2"/>
+                <menuitem id="authMethod-password-cleartext" value="3"/>
+                <menuitem id="authMethod-password-encrypted" value="4"/>
+                <menuitem id="authMethod-kerberos" value="5"/>
+                <menuitem id="authMethod-ntlm" value="6"/>
+                <menuitem id="authMethod-external" value="7"/>
+                <menuitem id="authMethod-anysecure" value="8"/>
+                <menuitem id="authMethod-any" value="9"/>
+              </menupopup>
+            </menulist></code></pre>
