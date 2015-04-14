@@ -1,0 +1,5 @@
+1.git处理行结束符
+查看当前git的配置：$ git config -list    简写-l
+
+a.在Windows系统上，把它设置成true，这样当签出代码时(clone)，LF会被转换成CRLF：---因此clone时先设置成false
+$ git config --global core.autocrlf true
