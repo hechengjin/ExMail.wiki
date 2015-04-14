@@ -20,3 +20,7 @@ id_rsa.pub
 5.切换到指定目录，clone源码
 cd /e/ExMailsrc
 git clone https://github.com/hechengjin/ExMail.git
+
+6.删除本地仓库
+在你创建仓库的目录下有个隐藏文件叫".git"把这个文件删除就可以了。
+打开git bash   输入rm -rf 仓库地址
