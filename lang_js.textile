@@ -1,0 +1,7 @@
+1.对象定义与操作
+
+<pre><code>
+//定义一个对象，初始化如下，其它初始化类似于给对象增加属性和值
+var notshowItems = {'button-archive':"1",'MinTrayR_toolbaritem':"1",'throbber-box':"1",'button-address':"1"};
+ //动态增加属性和值 
+       notshowItems["mapa_toolbar_button"]="1";</code></pre>
