@@ -1,0 +1,28 @@
+1.捕捉来自特定主机的telnet协议
+tcp.port == 23 and ip.host == 10.0.2.15
+
+2.https协议过滤
+tcp.port == 443 and ip.addr == 10.0.2.15
+
+显示滤镜比较操作符
+English        C-linke        描述及范例
+eq        ==        Equal
+ip.addr==10.0.0.5
+ne        !=        Not equal
+ip.addr!=10.0.0.5
+gt        >        Greate than
+frame.pkt_len>10
+lt        <        Less than
+frame.pkt_len<128
+ge        >=        Greater than or equal to
+frame.pkt_len ge 0x100
+le        <=        Equal
+frame.pkt_len <= 0x20
+
+
+只抓取HTTP报文
+tcp port 80
+只抓取arp报文
+ether proto 0×0806
+ether表示以太网头部，而proto表示以太网头部的proto字段，0×0806则为以太网头部的ARP协议类型。如果只抓取IP报文，规则为：
+ether proto 0×08000
