@@ -1,0 +1,7 @@
+1.防止主窗口阻塞
+
+<pre><code>let thread = Components.classes["@mozilla.org/thread-manager;1"]
+							.getService(Components.interfaces.nsIThreadManager)
+							.currentThread;
+thread.processNextEvent(false);
+</code></pre>
