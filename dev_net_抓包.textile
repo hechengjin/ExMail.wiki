@@ -1,5 +1,7 @@
 1.捕捉来自特定主机的telnet协议
 tcp.port == 23 and ip.host == 10.0.2.15
+//imap ssl
+tcp.port == 993 and ip.host == 10.0.2.15  
 
 2.https协议过滤
 tcp.port == 443 and ip.addr == 10.0.2.15
