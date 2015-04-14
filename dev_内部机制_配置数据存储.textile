@@ -16,3 +16,14 @@
                 <menuitem id="authMethod-any" value="9"/>
               </menupopup>
             </menulist></code></pre>
+
+
+2.preferences
+<pre><code>try {
+		var prefBranch = Components.classes["@mozilla.org/preferences-service;1"]
+                                .getService(Components.interfaces.nsIPrefService).getBranch(null);
+        return prefBranch.getBoolPref("app.update.enabled");
+	} catch (e) {
+		return false;
+	}
+</code></pre>
