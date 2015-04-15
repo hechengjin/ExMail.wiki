@@ -5,3 +5,8 @@
 var notshowItems = {'button-archive':"1",'MinTrayR_toolbaritem':"1",'throbber-box':"1",'button-address':"1"};
  //动态增加属性和值 
        notshowItems["mapa_toolbar_button"]="1";</code></pre>
+
+2.循环便利
+<pre><code> for each (let child in aFtvItems) {
+      list2 += child.text + ",";
+    }</code></pre>
