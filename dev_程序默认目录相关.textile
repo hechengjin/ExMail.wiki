@@ -1,0 +1,9 @@
+1.创建"PrefD"目录
+<pre><code>    
+nsMsgIncomingServer::GetFileValue(....)
+rv = NS_NewRelativeFilePref(*aLocalFile,
+                                NS_LITERAL_CSTRING(NS_APP_USER_PROFILE_50_DIR),
+                                getter_AddRefs(relFilePref));
+
+
+</code></pre>
