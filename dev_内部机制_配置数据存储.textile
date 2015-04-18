@@ -33,4 +33,16 @@ let prefs = Cc["@mozilla.org/preferences-service;1"].getService(Ci.nsIPrefBranch
   var wonderfullNamePref = wonderfullNamePrefTemplate.replace("%serverkey%", inServer.key);
   prefs.setCharPref(wonderfullNamePref, config.incoming.prettyName);
   
+//示例3 C++代码中  获取Qos设置
+ nsCAutoString prefName("mail.");
+  prefName.Append(protocol);
+  prefName.Append(".qos");
+
+  nsresult rv;
+  nsCOMPtr<nsIPrefBranch> prefBranch = do_GetService(NS_PREFSERVICE_CONTRACTID, &rv);
+  NS_ENSURE_SUCCESS(rv,rv);
+
+  int32_t val;
+  rv = prefBranch->GetIntPref(prefName.get(), &val);
+  NS_ENSURE_SUCCESS(rv, rv);
 </code></pre>
