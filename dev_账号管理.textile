@@ -1,5 +1,6 @@
 1.获取所有账号的完整邮箱
 
+
 <pre><code>let fullinfo = "[";
     let accountmanager = Cc["@mozilla.org/messenger/account-manager;1"].getService(Ci.nsIMsgAccountManager);
 
@@ -20,3 +21,16 @@
      fullinfo += "],";`
 
 如果现在添加有两个邮件A1@139.com和A2@126.com，fullinfo输出：['A1@139.com','A2@126.com',],</code></pre>
+
+2.检测账号中是否有此收信服务器
+<pre><code>var accountManager = Cc["@mozilla.org/messenger/account-manager;1"]
+                       .getService(Ci.nsIMsgAccountManager);
+
+  if (accountManager.findRealServer(config.incoming.username,
+                                    config.incoming.hostname,
+                                    sanitize.enum(config.incoming.type,
+                                                  ["pop3", "imap", "nntp"]),
+                                    config.incoming.port)) {
+    errorCallback("Incoming server exists");
+    return;
+  }</code></pre>
