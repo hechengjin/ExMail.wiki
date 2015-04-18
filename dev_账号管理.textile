@@ -1,7 +1,6 @@
 1.获取所有账号的完整邮箱
 
-let fullinfo = "[";
-
+<pre><code>let fullinfo = "[";
     let accountmanager = Cc["@mozilla.org/messenger/account-manager;1"].getService(Ci.nsIMsgAccountManager);
 
     for (let i = 0; i < accountmanager.accounts.Count(); i++){
@@ -17,8 +16,7 @@ let fullinfo = "[";
                 return identity;
         }  
  
- }
-      
+ }      
      fullinfo += "],";`
 
-如果现在添加有两个邮件A1@139.com和A2@126.com，fullinfo输出：['A1@139.com','A2@126.com',],
+如果现在添加有两个邮件A1@139.com和A2@126.com，fullinfo输出：['A1@139.com','A2@126.com',],</code></pre>
