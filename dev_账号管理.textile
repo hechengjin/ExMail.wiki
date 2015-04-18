@@ -44,4 +44,6 @@
  inServer.prettyName = config.incoming.prettyName;
   inServer.port = config.incoming.port;
   inServer.password = config.incoming.password;
+ inServer.socketType = Ci.nsMsgSocketType.plain;
+  inServer.authMethod = config.incoming.auth;
 </code></pre>
