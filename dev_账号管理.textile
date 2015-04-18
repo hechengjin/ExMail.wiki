@@ -34,3 +34,14 @@
     errorCallback("Incoming server exists");
     return;
   }</code></pre>
+
+3.创建收信服务器
+<pre><code> var inServer =
+    accountManager.createIncomingServer(config.incoming.username,
+                                        config.incoming.hostname,
+                                        sanitize.enum(config.incoming.type,
+                                                    ["pop3", "imap", "nntp"]));
+ inServer.prettyName = config.incoming.prettyName;
+  inServer.port = config.incoming.port;
+  inServer.password = config.incoming.password;
+</code></pre>
