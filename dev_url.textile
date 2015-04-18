@@ -1,3 +1,14 @@
-1.nsIURI
-char *urlSpec = PR_smprintf("pop3://%s@%s:%d/?verifyLogon", escapedUsername.get(), popHost.get(), popPort);
+1.nsPop3URL 
+
+class nsPop3URL : public nsIPop3URL, public nsMsgMailNewsUrl
+{
+//char *urlSpec = PR_smprintf("pop3://%s@%s:%d/?verifyLogon", escapedUsername.get(), popHost.get(), popPort);
 ////pop3://13366666666@pop3.139.com:110/?verifyLogon
+}
+
+class NS_MSG_BASE nsMsgMailNewsUrl : public nsIMsgMailNewsUrl
+{
+}
+
+interface nsIMsgMailNewsUrl : nsIURL {
+}
