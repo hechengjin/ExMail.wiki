@@ -35,7 +35,7 @@
     return;
   }</code></pre>
 
-3.创建收信服务器
+3.创建收信服务器  nsMsgAccountManager.cpp
 <pre><code> var inServer =
     accountManager.createIncomingServer(config.incoming.username,
                                         config.incoming.hostname,
