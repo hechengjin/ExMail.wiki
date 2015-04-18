@@ -1,0 +1,14 @@
+1. // 将字符串的"server1"转换成数字1
+<pre><code>m_pop3ConData->server_key_index = ConvertServerKeyId(key.get());
+
+int32_t nsPop3Protocol::ConvertServerKeyId(const char *pszKeyId)
+{
+	char szBuffer[32] = {0};
+	PL_strcpy(szBuffer, pszKeyId);
+	
+	char *pLast = NULL;
+	char *p = PL_strtok_r(szBuffer, "server", &pLast);
+	
+	return atol(p);
+}
+</code></pre>
