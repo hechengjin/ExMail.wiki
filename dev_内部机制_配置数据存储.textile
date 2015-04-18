@@ -27,7 +27,7 @@
 		return false;
 	}
 
-
+//示例2
 let prefs = Cc["@mozilla.org/preferences-service;1"].getService(Ci.nsIPrefBranch);
   const wonderfullNamePrefTemplate = "mail.server.%serverkey%.wonderfullName";
   var wonderfullNamePref = wonderfullNamePrefTemplate.replace("%serverkey%", inServer.key);
