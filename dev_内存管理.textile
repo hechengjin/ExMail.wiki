@@ -1,0 +1,5 @@
+1.数据结构对象的内部创建
+<pre><code>m_pop3ConData = (Pop3ConData *)PR_NEWZAP(Pop3ConData);
+mozilla/nsprpub/pr/include/prmem.h
+ #define PR_NEWZAP(_struct) ((_struct*)PR_Calloc(1, sizeof(_struct)))
+</code></pre>
