@@ -1,0 +1,5 @@
+1.目录服务
+<pre><code> nsCOMPtr<nsIProperties> dirService(do_GetService("@mozilla.org/file/directory_service;1"));
+            if (!dirService) return NS_ERROR_FAILURE;
+            dirService->Get(dirServiceProp, NS_GET_IID(nsIFile), getter_AddRefs(localFile));
+            if (!localFile) return NS_ERROR_FAILURE;</code></pre>
