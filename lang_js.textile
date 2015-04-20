@@ -10,3 +10,21 @@ var notshowItems = {'button-archive':"1",'MinTrayR_toolbaritem':"1",'throbber-bo
 <pre><code> for each (let child in aFtvItems) {
       list2 += child.text + ",";
     }</code></pre>
+
+3.js两种属性
+prototype
+<pre><code>urlListener.prototype =
+{
+//nsIUrlListener
+ OnStartRunningUrl: function(aUrl)
+ OnStopRunningUrl: function(aUrl, aExitCode)
+
+//nsIBadCertListener2.idl
+  notifyCertProblem: function(socketInfo, status, targetSite)
+
+// nsIInterfaceRequestor
+  getInterface: function(iid)
+
+// nsISupports
+  QueryInterface: function(iid)
+}</code></pre>
