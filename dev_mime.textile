@@ -1,2 +1,17 @@
 1.加载邮件时如内嵌图片的显示对应的url,如果文件名中含有?，要替换成%3f以支持url访问规则
-<pre><code>imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=1.1.2&filename=QQ??20150420163156.png</code></pre>
+<pre><code>
+
+  nsCAutoString result;
+  nsCAutoString csName(name);
+  csName.ReplaceSubstring("?","%3f");
+  rv = mimehdrpar->DecodeParameter(csName, charset,
+                                   opt ? opt->default_charset : nullptr,
+                                   opt ? opt->override_charset : false,
+                                   result);
+
+   if (PL_strchr(part, ' ') || PL_strchr(part, '>') || PL_strchr(part, '%'))
+              temp = escape_for_mrel_subst(part);
+part的值 imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=1.1.2&filename=QQ??20150420163156.png
+
+
+</code></pre>
