@@ -1,0 +1,2 @@
+1.加载邮件时如内嵌图片的显示对应的url,如果文件名中含有?，要替换成%3f以支持url访问规则
+<pre><code>imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=1.1.2&filename=QQ??20150420163156.png</code></pre>
