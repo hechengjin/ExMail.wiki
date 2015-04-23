@@ -2,3 +2,14 @@
 <pre><code>this._showTimer = Components.classes["@mozilla.org/timer;1"]
                                 .createInstance(nsITimer);
     this._showTimer.initWithCallback(this, 250, nsITimer.TYPE_ONE_SHOT);</code></pre>
+
+2.方法2
+<pre><code>setTimeout(function(){
+			if (!chinaMobileVersion()){
+				clickCommonAccountBtn();
+				let preButton = document.getElementById("pre_button");
+				if (preButton)
+					preButton.setAttribute("hidden", true);
+			}
+		}, 0);
+</code></pre>
