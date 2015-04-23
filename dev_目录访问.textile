@@ -1,2 +1,23 @@
 1.平台相关目录获取方法
 "File_I_O 及常见目录":https://developer.mozilla.org/en-US/Add-ons/Code_snippets/File_I_O
+
+2.从程序的isp目录下获取默认配置信息
+<pre><code>function fetchConfigFromDisk(domain, successCallback, errorCallback)
+{
+  return new TimeoutAbortable(runAsync(function()
+  {
+    try {
+      // <TB installdir>/isp/example.com.xml
+      var configLocation = Services.dirsvc.get("CurProcD", Ci.nsIFile);
+      configLocation.append("isp");
+      configLocation.append(sanitize.hostname(domain) + ".xml");
+
+      var contents =
+        readURLasUTF8(Services.io.newFileURI(configLocation));
+       // Bug 336551 trips over <?xml ... >
+      contents = contents.replace(/<\?xml[^>]*\?>/, "");
+      successCallback(readFromXML(new XML(contents)));
+    } catch (e) { errorCallback(e); }
+  }));
+}
+</code></pre>
