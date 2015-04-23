@@ -5,11 +5,7 @@
 
 2.方法2
 <pre><code>setTimeout(function(){
-			if (!chinaMobileVersion()){
-				clickCommonAccountBtn();
-				let preButton = document.getElementById("pre_button");
-				if (preButton)
-					preButton.setAttribute("hidden", true);
-			}
-		}, 0);
+     if (!this.isexefun(this.mLauncher.suggestedFileName)){
+        this.onOK();}
+    },  251);
 </code></pre>
