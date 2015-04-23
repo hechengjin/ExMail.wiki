@@ -1,0 +1,4 @@
+1.实例方法1 实现nsITimer接口函数
+<pre><code>this._showTimer = Components.classes["@mozilla.org/timer;1"]
+                                .createInstance(nsITimer);
+    this._showTimer.initWithCallback(this, 250, nsITimer.TYPE_ONE_SHOT);</code></pre>
