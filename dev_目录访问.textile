@@ -1,0 +1,2 @@
+1.平台相关目录获取方法
+"File_I_O":https://developer.mozilla.org/en-US/Add-ons/Code_snippets/File_I_O
