@@ -1,0 +1,8 @@
+1.prompt-service
+<pre><code>function MessageBox(title, text)
+  {
+    var prompts = Components.classes["@mozilla.org/embedcomp/prompt-service;1"]
+              .getService(Components.interfaces.nsIPromptService);
+
+    prompts.alert(null, title, text);
+  }</code></pre>
