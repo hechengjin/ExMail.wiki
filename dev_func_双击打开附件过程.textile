@@ -1,0 +1,91 @@
+1.
+<pre><code>browser.download.show_plugins_in_list  设置为true   系统设置--附件--接收  将会显示对应扩展名由那个插件打开
+
+browser.download.hide_plugins_without_extensions
+
+
+列表数据来源
+ _handlerSvc   : Components.classes["@mozilla.org/uriloader/handler-service;1"]
+                            .getService(Components.interfaces.nsIHandlerService),
+
+_loadApplicationHandlers: function() {                         
+ var wrappedHandlerInfos = this._handlerSvc.enumerate();
+ type列表如下，支持设置png和excel的设置
+image/png application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+
+nsHandlerService.js
+const CLASS_MIMEINFO        = "mimetype";
+const CLASS_PROTOCOLINFO    = "scheme";
+const NC_NS                 = "http://home.netscape.com/NC-rdf#";
+const NC_MIME_TYPES         = NC_NS + "MIME-types";
+const NC_PROTOCOL_SCHEMES   = NC_NS + "Protocol-Schemes";
+
+
+  enumerate: function HS_enumerate() {
+    var handlers = Cc["@mozilla.org/array;1"].
+                   createInstance(Ci.nsIMutableArray);
+    this._appendHandlers(handlers, CLASS_MIMEINFO);
+    this._appendHandlers(handlers, CLASS_PROTOCOLINFO);
+    return handlers.enumerate();
+  },
+  
+  _appendHandlers: function HS__appendHandlers(aHandlers, aClass) {
+    var typeList = this._ensureAndGetTypeList(aClass);
+    
+    
+    
+  _ensureAndGetTypeList: function HS__ensureAndGetTypeList(aClass) {
+  var source = this._rdf.GetResource("urn:" + aClass + "s");
+  var target = this._rdf.GetResource("urn:" + aClass + "s:root");
+  
+  // Get the type list as an RDF container.
+    var typeList = Cc["@mozilla.org/rdf/container;1"].
+                   createInstance(Ci.nsIRDFContainer);
+    typeList.Init(this._ds, target);
+
+    return typeList;
+    
+     // RDF datasource containing content handling config (i.e. mimeTypes.rdf)
+  __ds: null,
+  get _ds() {
+    if (!this.__ds) {
+      var file = this._dirSvc.get("UMimTyp", Ci.nsIFile);   //mimeTypes.rdf
+      // FIXME: make this a memoizing getter if we use it anywhere else.
+      var ioService = Cc["@mozilla.org/network/io-service;1"].
+                      getService(Ci.nsIIOService);
+      var fileHandler = ioService.getProtocolHandler("file").
+                        QueryInterface(Ci.nsIFileProtocolHandler);
+      this.__ds =
+        this._rdf.GetDataSourceBlocking(fileHandler.getURLSpecFromFile(file));
+    }
+
+    return this.__ds;
+  },
+  //删除操作///////////////////////////
+  gApplicationsPane.confirmDelete(event)
+  this.onDelete(aEvent);
+  let handlerInfo = this._handledTypes[typeItem.type];
+  handlerInfo.remove();
+  delete this._handledTypes[typeItem.type];
+  
+  ///添加操作////////////////////////////
+  以后自动采用相同的动作处理此类文件
+  dialog.toggleRememberChoice(event.target);
+   ondialogaccept="return dialog.onOK()"
+   
+   nsHelperAppDlg.js
+   
+   this.mLauncher.launchWithApplication(null, false);
+   NS_IMETHODIMP nsExternalAppHandler::LaunchWithApplication(nsIFile * aApplication, bool aRememberThisPreference)
+   
+  //////////////
+  
+  // See if the user changed things, and if so, update the
+  // mimeTypes.rdf entry for this mime type.
+  updateHelperAppPref: function() {
+    var ha = new this.mDialog.HelperApps();
+    ha.updateTypeInfo(this.mLauncher.MIMEInfo);
+    ha.destroy();
+  },
+  helperApps.js
+  C:\Documents and Settings\hecj\Application Data\Thunderbird\Profiles\1akjwyiw.default\mimeTypes.rdf</code></pre>
