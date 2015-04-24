@@ -1,0 +1,24 @@
+------通过宏的设置编译中配置不同的参数值-------
+1.查看MOZ_ESR宏的配置示例
+2.查看MOZ_MAINTENANCE_SERVICE宏的配置示例
+Check to see if the maintenance service is installed. If it is don't show the preference at all.
+
+3.js中宏的使用
+<pre><code>  getFileDisplayName: function getFileDisplayName(file)
+  {
+#ifdef XP_WIN
+    if (file instanceof Components.interfaces.nsILocalFileWin) {
+      try {
+        return file.getVersionInfoField("FileDescription");
+      } catch (e) {}
+    }
+#endif
+#ifdef XP_MACOSX
+    if (file instanceof Components.interfaces.nsILocalFileMac) {
+      try {
+        return file.bundleDisplayName;
+      } catch (e) {}
+    }
+#endif
+    return file.leafName;
+  },</code></pre>

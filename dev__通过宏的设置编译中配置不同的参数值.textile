@@ -1,3 +1,0 @@
-1.查看MOZ_ESR宏的配置示例
-2.查看MOZ_MAINTENANCE_SERVICE宏的配置示例
-Check to see if the maintenance service is installed. If it is don't show the preference at all.
