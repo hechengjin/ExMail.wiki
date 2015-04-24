@@ -1,4 +1,4 @@
-1.
+1.数据来源跟踪 
 <pre><code>browser.download.show_plugins_in_list  设置为true   系统设置--附件--接收  将会显示对应扩展名由那个插件打开
 
 browser.download.hide_plugins_without_extensions
@@ -89,3 +89,87 @@ const NC_PROTOCOL_SCHEMES   = NC_NS + "Protocol-Schemes";
   },
   helperApps.js
   C:\Documents and Settings\hecj\Application Data\Thunderbird\Profiles\1akjwyiw.default\mimeTypes.rdf</code></pre>
+
+2.打开过程跟踪
+<pre><code> modeGroup.selectedItem = this.dialogElement("save");
+      MessageBox("111","111");
+
+nsHelperAppDlg.js
+      dialog.chooseApp();
+      chooseApp: function() {
+
+//读信页附件右键打开
+nsgHdrViewOverlay.js
+      HandleMultipleAttachments(this.parentNode.attachments, 'open');
+
+      function HandleMultipleAttachments(attachments, action)
+      {
+         if (action == "open")
+        actionFunction = function(aAttachment) { aAttachment.open(); };
+      }
+
+//跟踪附件列表中每个附件元素是什么对象，如何初始化的
+
+
+displayAttachmentsForExpandedView
+｛
+var attachmentList = document.getElementById("attachmentList");
+ for each (let [, attachment] in Iterator(currentAttachments)) {
+ var item = attachmentList.appendItem(attachment, displayName);
+｝
+
+/**
+ * CurrentAttachments is an array of AttachmentInfo objects.
+ */
+var currentAttachments = new Array();
+
+
+var messageHeaderSink = {
+    QueryInterface: XPCOMUtils.generateQI(
+      [Components.interfaces.nsIMsgHeaderSink]),
+
+       handleAttachment: function(contentType, url, displayName, uri,
+                               isExternalAttachment)
+    {
+    currentAttachments.push(new AttachmentInfo(contentType, url, displayName,
+                                                 uri, isExternalAttachment,
+                                                 size, window, messenger));
+
+
+
+attachmentUtils.jsm
+AttachmentInfo.prototype = {
+ open: function AttachmentInfo_open() {
+ {
+ this.messenger.openAttachment(this.contentType, this.url,
+                    encodeURIComponent(this.name),
+                    this.uri, this.isExternalAttachment);
+ }
+
+ nsMessenger.cpp
+  nsMessenger::OpenAttachment(const nsACString& aContentType, const nsACString& aURL,
+  aURL:mailbox:///F:/thinkmail/src/sfExpress/obj_sfExpress/mozilla/dist/bin/profile/Mail/lpop3.sf-express-1.com/Inbox?number=4479546&part=1.2&filename=MM9%20New%20Map.mmap
+
+nsMailboxService.cpp
+  nsMailboxService::OpenAttachment(const char *aContentType,
+  {
+      return docShell->LoadURI(URL, loadInfo, nsIWebNavigation::LOAD_FLAGS_NONE, false);
+  }
+
+ nsDocShell.cpp
+ nsDocShell::LoadURI(nsIURI * aURI,
+ {
+ }
+nsExternalHelperAppService.cpp
+nsExternalHelperAppService::DoContent(const nsACString& aMimeContentType,
+static const char NEVER_ASK_FOR_SAVE_TO_DISK_PREF[] =
+  "browser.helperApps.neverAsk.saveToDisk";
+static const char NEVER_ASK_FOR_OPEN_FILE_PREF[] =
+  "browser.helperApps.neverAsk.openFile";
+  nsExternalAppHandler * handler = new nsExternalAppHandler(mimeInfo,
+
+ nsHelperAppDlg.js
+
+ implements the nsIHelperAppLauncherDialog interface.
+ nsUnknownContentTypeDialog.prototype
+ reallyShow: function() {</code></pre>
