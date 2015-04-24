@@ -3,3 +3,13 @@
 mozilla/nsprpub/pr/include/prmem.h
  #define PR_NEWZAP(_struct) ((_struct*)PR_Calloc(1, sizeof(_struct)))
 </code></pre>
+
+2.字符指针的申请与释放
+<pre><code>  char *urlSpec = PR_smprintf("pop3://%s@%s:%d/?verifyLogon",
+                              escapedUsername.get(), popHost.get(), popPort);
+  NS_ENSURE_TRUE(urlSpec, NS_ERROR_OUT_OF_MEMORY);
+
+  nsCOMPtr<nsIURI> url;
+  rv = BuildPop3Url(urlSpec, nullptr, popServer, aUrlListener,
+                    getter_AddRefs(url), aMsgWindow);
+  PR_smprintf_free(urlSpec);</code></pre>
