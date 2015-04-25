@@ -45,5 +45,10 @@ XPCOMUtils.defineLazyGetter(Services, "dirsvc", function () {
            .getService(Ci.nsIDirectoryService)
            .QueryInterface(Ci.nsIProperties);
 });
+interface nsIDirectoryService: nsISupports
+void registerProvider(in nsIDirectoryServiceProvider prov);
 
+.\mozilla\toolkit\xre\nsAppRunner.cpp
+SelectProfile(nsIProfileLock* *aResult, nsIToolkitProfileService* aProfileSvc, nsINativeAppSupport* aNative,
+              bool* aStartOffline, nsACString* aProfileName)
 </code></pre>
