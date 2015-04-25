@@ -1,0 +1,2 @@
+1.更改默认profile目录
+.\mozilla\toolkit\xre\nsAppRunner.cpp
