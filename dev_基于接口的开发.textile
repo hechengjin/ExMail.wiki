@@ -1,3 +1,4 @@
+1.实现接口类的查找
 <pre><code>interface nsIPop3URL : nsISupports {
   attribute nsIPop3Sink pop3Sink;  
   attribute string messageUri;
@@ -31,3 +32,18 @@ void QueryInterface(in nsIIDRef uuid,
   [noscript, notxpcom] nsrefcnt AddRef();
   [noscript, notxpcom] nsrefcnt Release();
 };</code></pre>
+
+2.组件模块的实现查找
+<pre><code>var file = Components.classes["@mozilla.org/file/directory_service;1"].
+           getService(Components.interfaces.nsIProperties).
+           get("ProfD", Components.interfaces.nsIFile);
+// Or using Services.jsm and Ci = Components.interfaces
+var file = Services.dirsvc.get("ProfD", Ci.nsIFile);
+.\mozilla\toolkit\content\Services.jsm
+XPCOMUtils.defineLazyGetter(Services, "dirsvc", function () {
+  return Cc["@mozilla.org/file/directory_service;1"]
+           .getService(Ci.nsIDirectoryService)
+           .QueryInterface(Ci.nsIProperties);
+});
+
+</code></pre>
