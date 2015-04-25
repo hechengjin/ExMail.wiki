@@ -1,0 +1,89 @@
+1.向导账号登录验证后成功失败的回调通知机制
+<pre><code>function verifyLogon(config, inServer, alter, msgWindow, successCallback, errorCallback)
+回调函数在verifyConfig.js验证函数内部转换成js对象 listener
+ let listener = new urlListener(config, inServer, alter, msgWindow,
+                                  successCallback, errorCallback);
+listener对象实现 nsIUrlListener 接口
+//nsIUrlListener
+OnStartRunningUrl: function(aUrl)
+OnStopRunningUrl: function(aUrl, aExitCode)
+{
+  this._log.info("Finished verifyConfig resulted in " + aExitCode);
+    if (Components.isSuccessCode(aExitCode))//判断返回的退出码
+     {
+       this._cleanup();
+       this.mSuccessCallback(this.mConfig);  //登录成功，完成成功函数的回调
+     }
+}
+
+--------C++后端关于listener对象的传递与处理机制-------------
+js:
+let listener = new urlListener(config, inServer, alter, msgWindow,
+                                  successCallback, errorCallback);
+msgWindow.notificationCallbacks = listener;//注意这里有一个回调通知的保存和恢复
+let uri = inServer.verifyLogon(listener, msgWindow);
+c++:    //aUrlListener对应js中的listener
+nsPop3IncomingServer::VerifyLogon(nsIUrlListener *aUrlListener,nsIMsgWindow *aMsgWindow, nsIURI **aURL)
+{
+nsCOMPtr<nsIPop3Service> pop3Service = do_GetService(kCPop3ServiceCID, &rv);
+ return pop3Service->VerifyLogon(this, aUrlListener, aMsgWindow, aURL);
+}
+
+nsPop3Service::VerifyLogon(nsIMsgIncomingServer *aServer,nsIUrlListener *aUrlListener,nsIMsgWindow *aMsgWindow,
+ nsIURI **aURL)
+{
+//组建url并把listener对象封装进去
+char *urlSpec = PR_smprintf("pop3://%s@%s:%d/?verifyLogon",escapedUsername.get(), popHost.get(), popPort);
+//构造结果示例：pop3://13342978053@pop3.139.com:110/?verifyLogon
+  nsCOMPtr<nsIURI> url;
+  
+  rv = BuildPop3Url(urlSpec, nullptr, popServer, aUrlListener,
+ getter_AddRefs(url), aMsgWindow);
+}
+
+nsPop3Service::BuildPop3Url(const char *urlSpec,
+nsIMsgFolder *inbox,
+nsIPop3IncomingServer *server,
+nsIUrlListener *aUrlListener,nsIURI **aUrl,nsIMsgWindow *aMsgWindow)
+{
+ nsCOMPtr<nsIPop3URL> pop3Url = do_CreateInstance(kPop3UrlCID, &rv);
+rv = CallQueryInterface(pop3Url, aUrl);
+ nsCOMPtr<nsIMsgMailNewsUrl> mailnewsurl = do_QueryInterface(pop3Url);
+//上面接口的获取参看nsIPop3URL的继承关系 class nsPop3URL : public nsIPop3URL, public nsMsgMailNewsUrl
+ mailnewsurl->RegisterListener(aUrlListener);  
+}
+//注册后查看后面是处理的
+\mailnews\base\util\nsMsgMailNewsUrl.cpp
+nsMsgMailNewsUrl::RegisterListener(nsIUrlListener *aUrlListener)
+{
+mUrlListeners.AppendElement(aUrlListener);
+}
+//发送通知的宏
+#define NOTIFY_URL_LISTENERS(propertyfunc_, params_)                   \
+  PR_BEGIN_MACRO                                                       \
+  nsTObserverArray<nsCOMPtr<nsIUrlListener> >::ForwardIterator iter(mUrlListeners); \
+  while (iter.HasMore()) {                                             \
+    nsCOMPtr<nsIUrlListener> listener = iter.GetNext();                \
+    listener->propertyfunc_ params_;                                   \
+  }                                                                    \
+  PR_END_MACRO
+
+//跟踪何时调用这个宏
+nsresult nsMsgMailNewsUrl::SetUrlState(bool aRunningUrl, nsresult aExitCode)
+{
+{
+if (m_runningUrl)
+  {
+    NOTIFY_URL_LISTENERS(OnStartRunningUrl, (this));
+  }
+  else
+  {
+    NOTIFY_URL_LISTENERS(OnStopRunningUrl, (this, aExitCode));
+    mUrlListeners.Clear();
+  }
+}
+
+//协议中何时调用
+nsPop3Protocol.cpp#4119
+case POP3_FREE:
+ mailnewsurl->SetUrlState(false, m_pop3ConData->urlStatus);</code></pre>
