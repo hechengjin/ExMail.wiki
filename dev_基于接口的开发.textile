@@ -53,4 +53,13 @@ SelectProfile(nsIProfileLock* *aResult, nsIToolkitProfileService* aProfileSvc, n
               bool* aStartOffline, nsACString* aProfileName)
 // create a default profile
     nsCOMPtr<nsIToolkitProfile> profile;
+rv = aProfileSvc->CreateProfile(nullptr, // choose a default dir for us  nullptr
+			nullptr, // choose a default dir for us  nullptr
+			NS_LITERAL_CSTRING("default"),
+			getter_AddRefs(profile));
+nsIToolkitProfileService* aProfileSvc,
+interface nsIToolkitProfileService : nsISupports
+ nsIToolkitProfile createProfile(in nsIFile aRootDir,
+                                     in nsIFile aTempDir,
+                                     in AUTF8String aName);
 </code></pre>
