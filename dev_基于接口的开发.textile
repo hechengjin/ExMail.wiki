@@ -1,0 +1,33 @@
+<pre><code>interface nsIPop3URL : nsISupports {
+  attribute nsIPop3Sink pop3Sink;  
+  attribute string messageUri;
+
+  /// Constant for the default POP3 port number
+  const int32_t DEFAULT_POP3_PORT = 110;
+
+  /// Constant for the default POP3 over ssl port number
+  const int32_t DEFAULT_POP3S_PORT = 995;
+};
+
+//关于类似pop3Sink属性的说明：
+//js中可直接调用A.pop2Sink 而C++中对应的是SetPop3Sink(nsIPop3Sink* aPop3Sink)  和 GetPop3Sink(nsIPop3Sink** aPop3Sink)
+
+
+nsCOMPtr<nsIPop3URL> pop3Url = do_CreateInstance(kPop3UrlCID, &rv);
+pop3Url->SetPop3Sink(pop3Sink);
+
+如上代码如果不知道是创建的哪个类的实例可通过其接口nsIPop3URL属性对应的方法SetPop3Sink进行查找，看哪个类实现了这个方法
+nsPop3URL.cpp
+nsresult nsPop3URL::SetPop3Sink(nsIPop3Sink* aPop3Sink)
+进一步查找该类实现的接口
+class nsPop3URL : public nsIPop3URL, public nsMsgMailNewsUrl
+class NS_MSG_BASE nsMsgMailNewsUrl : public nsIMsgMailNewsUrl
+interface nsIMsgMailNewsUrl : nsIURL
+interface nsIURL : nsIURI
+interface nsIURI : nsISupports
+interface nsISupports {
+void QueryInterface(in nsIIDRef uuid, 
+                      [iid_is(uuid),retval] out nsQIResult result);
+  [noscript, notxpcom] nsrefcnt AddRef();
+  [noscript, notxpcom] nsrefcnt Release();
+};</code></pre>
