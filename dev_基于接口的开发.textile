@@ -51,4 +51,6 @@ void registerProvider(in nsIDirectoryServiceProvider prov);
 .\mozilla\toolkit\xre\nsAppRunner.cpp
 SelectProfile(nsIProfileLock* *aResult, nsIToolkitProfileService* aProfileSvc, nsINativeAppSupport* aNative,
               bool* aStartOffline, nsACString* aProfileName)
+// create a default profile
+    nsCOMPtr<nsIToolkitProfile> profile;
 </code></pre>
