@@ -3,3 +3,15 @@
             if (!dirService) return NS_ERROR_FAILURE;
             dirService->Get(dirServiceProp, NS_GET_IID(nsIFile), getter_AddRefs(localFile));
             if (!localFile) return NS_ERROR_FAILURE;</code></pre>
+
+2.c++获取服务的相关方法
+<pre><code>//Ensure biff service has started
+  nsCOMPtr<nsIMsgBiffManager> biffService =
+           do_GetService(NS_MSGBIFFMANAGER_CONTRACTID, &rv);
+
+  if (NS_SUCCEEDED(rv))
+    biffService->Init();
+ nsCOMPtr<nsIPrefService> prefservice(do_GetService(NS_PREFSERVICE_CONTRACTID,
+                                       &rv));
+  NS_ENSURE_SUCCESS(rv, rv);
+</code></pre>
