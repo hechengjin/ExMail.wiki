@@ -89,6 +89,7 @@ case POP3_FREE:
  mailnewsurl->SetUrlState(false, m_pop3ConData->urlStatus);</code></pre>
 
 2.以pop登录验证为例，一个url对应执行的命令直到此次请求断开
+pop3://13342978053@pop3.139.com:110/?verifyLogon
 <pre><code>+OK richmail system v10(32d255323e8d829-c3ed4)
 AUTH
 -ERR Bad sequence of commands
