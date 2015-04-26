@@ -21,3 +21,18 @@
   }));
 }
 </code></pre>
+
+3.%appdata%相关目录获取跟踪
+<pre><code>.\mozilla\toolkit\xre\nsAppRunner.cpp
+  rv = SelectProfile(getter_AddRefs(mProfileLock), mProfileSvc, mNativeApp, &mStartOffline,
+                      &mProfileName);
+
+rv = NS_NewToolkitProfileService(getter_AddRefs(mProfileSvc));
+
+.\mozilla\toolkit\profile\nsToolkitProfileService.cpp
+nsToolkitProfileService::Init()
+ rv = gDirServiceProvider->GetUserAppDataDirectory(getter_AddRefs(mAppData));
+  rv = gDirServiceProvider->GetUserLocalDataDirectory(getter_AddRefs(mTempData));
+
+.\mozilla\toolkit\xre\nsXREDirProvider.cpp
+nsXREDirProvider::GetUserDataDirectoryHome(nsIFile** aFile, bool aLocal)</code></pre>
