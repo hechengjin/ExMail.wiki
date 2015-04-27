@@ -116,4 +116,10 @@ nsresult nsMsgFilterAfterTheFact::RunNextFilter()
 //1.取出一个过滤规则
  nsresult rv = m_filters->GetFilterAt(m_curFilterIndex++, getter_AddRefs(m_curFilter));
 }
+
+nsMsgSearchSession::TimerCallback(nsITimer *aTimer, void *aClosure)
+ if (searchSession->m_idxRunningScope < searchSession->m_scopeList.Length())
+nsMsgSearchSession::NotifyListenersDone(nsresult aStatus)
+nsMsgFilterAfterTheFact::OnSearchDone(nsresult status)
+nsMsgFilterAfterTheFact::ApplyFilter(bool *aApplyMore)
 </code></pre>
