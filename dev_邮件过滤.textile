@@ -1,0 +1,10 @@
+1.基本流程跟踪
+<pre><code>
+FilterListDialog.js
+a.立即执行
+function runSelectedFilters()
+{
+ alert(menu._folder.folderURL);//选择此邮件夹:mailbox:///C:/Users/Administrator/AppData/Local/Richinfo/SFmail/Profiles/yuzw7lmt.default/Mail/lpop3.sf-express-1.com/
+  alert(menu.selectedItem._folder) //选中的邮件夹以收件箱为例：mailbox:///C:/Users/Administrator/AppData/Local/Richinfo/SFmail/Profiles/yuzw7lmt.default/Mail/lpop3.sf-express-1.com/Inbox
+}
+</code></pre>
