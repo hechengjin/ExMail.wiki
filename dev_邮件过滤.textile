@@ -1,4 +1,79 @@
-1.基本流程跟踪
+日志查看  邮件存储范围下 filterlog.html
+1.过滤基本数据结构
+<pre><code>searchTermOverlay.js
+
+gFilterNameElement = document.getElementById("filterName");//过滤器名
+  gFilterActionList = document.getElementById("filterActionList");//动作列表
+  gFilterContext = document.getElementById("contextMenuList");//执行分拣，当：
+//所有自定义动作 getCustomActions
+MailServices.filters.getCustomActions();
+//检测类型 gFilterType
+ 0: checking mail      nsMsgFilterType.NewsRule;
+ 1: manually run         nsMsgFilterType.Manual;
+ 2: checking mail or manually run
+
+var gSearchTerms = new Array;
+
+//编辑规则
+initializeDialog
+{
+filter //过滤器 nsIMsgFilter.idl
+{
+//过滤器列表？
+nsIMsgFilterList filterList; // owning filter list
+
+//Terms管理 要执行的过滤条件的管理
+attribute nsISupportsArray searchTerms;
+appendTerm(in nsIMsgSearchTerm term);
+void AddTerm(in nsMsgSearchAttribValue attrib,
+                  in nsMsgSearchOpValue op,
+                  in nsIMsgSearchValue value,
+                  in boolean BooleanAND,
+                  in ACString arbitraryHeader);
+nsIMsgSearchTerm createTerm();
+
+///过滤范围控制
+nsIMsgSearchScopeTerm scope;
+//filterList.folder.server.filterScope;
+nsMsgSearchScope.onlineManual
+//动作管理
+attribute nsISupportsArray actionList;
+nsIMsgRuleAction createAction();
+nsIMsgRuleAction getActionAt(in long aIndex);
+appendAction(in nsIMsgRuleAction action);
+
+}
+filter.filterName; //过滤器名称
+filter.filterType; //收信 手动
+filter.filterList;//一个过滤器中过滤列表  nsIMsgFilterList.idl
+
+//动作的初始化
+var actionList = filter.actionList; //动作列表
+var numActions = actionList.Count(); //动作数量
+var filterAction = actionList.QueryElementAt(actionIndex, Components.interfaces.nsIMsgRuleAction); //获取一个动作
+创建listitem元素 设置元素属性initialActionIndex为动作索引
+设置newActionRow.className = 'ruleaction';
+gFilterActionList.appendChild(newActionRow);
+设置动作类型type
+newActionRow.setAttribute('value',
+        filterAction.type == Components.interfaces.nsMsgFilterAction.Custom ?
+        filterAction.customId : gFilterActionStrings[filterAction.type]);
+var gFilterActionStrings = ["none", "movemessage", "setpriorityto", "deletemessage",
+                            "markasread", "ignorethread", "watchthread", "markasflagged",
+                            "label", "replytomessage", "forwardmessage", "stopexecution",
+                            "deletefrompopserver",  "leaveonpopserver", "setjunkscore",
+                            "fetchfrompopserver", "copymessage", "addtagtomessage",
+                            "ignoresubthread", "markasunread"];
+//范围
+ var gSearchScope = getFilterScope(getScope(filter), filter.filterType, filter.filterList);
+  initializeSearchRows(gSearchScope, filter.searchTerms);
+  setFilterScope(filter.filterType, filter.filterList);
+}
+
+
+</code></pre>
+
+2.基本流程跟踪
 <pre><code>
 FilterListDialog.js
 a.立即执行
