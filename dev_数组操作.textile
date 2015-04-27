@@ -1,0 +1,6 @@
+1.js中对数组的操作
+<pre><code>
+nsIMsgFolder.idl
+var folders = Components.classes["@mozilla.org/supports-array;1"].createInstance(Components.interfaces.nsISupportsArray);
+  folders.AppendElement(folder);
+</code></pre>
