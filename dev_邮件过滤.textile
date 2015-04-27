@@ -9,4 +9,36 @@ function runSelectedFilters()
 
 filterService.applyFiltersToFolders(filterList, folders, gFilterListMsgWindow);
 }
+
+.\mailnews\base\search\src\nsMsgFilterService.cpp
+nsMsgFilterService::ApplyFiltersToFolders(nsIMsgFilterList *aFilterList, nsISupportsArray *aFolders, nsIMsgWindow *aMsgWindow)
+{
+nsMsgFilterAfterTheFact *filterExecutor = new nsMsgFilterAfterTheFact(aMsgWindow, aFilterList, aFolders);
+  if (filterExecutor)
+    return filterExecutor->AdvanceToNextFolder();
+}
+//nsMsgFilterAfterTheFact类将在下来情况下运行过滤规则，如：新邮件下载后或从界面点击运行过滤规则
+拥有文件夹和过滤器，每个文件夹循环运行所有过滤器
+class nsMsgFilterAfterTheFact : public nsIUrlListener, public nsIMsgSearchNotify, public nsIMsgCopyServiceListener
+{
+nsCOMPtr <nsIMsgFilterList> m_filters;  //过滤器列表
+nsCOMPtr <nsISupportsArray> m_folders; //文件夹列表
+}
+//开始处理过程
+nsMsgFilterAfterTheFact::AdvanceToNextFolder()
+{
+1.获取第一个邮件夹
+nsresult rv = m_folders->QueryElementAt(m_curFolderIndex++, NS_GET_IID(nsIMsgFolder), getter_AddRefs(m_curFolder));
+2.获取邮件夹的数据库信息和数据库
+nsCOMPtr <nsIMsgDatabase>   m_curFolderDB;
+nsCOMPtr <nsIDBFolderInfo> dbFolderInfo;
+rv = m_curFolder->GetDBFolderInfoAndDB(getter_AddRefs(dbFolderInfo), getter_AddRefs(m_curFolderDB));
+//运行过滤器
+return RunNextFilter();
+}
+nsresult nsMsgFilterAfterTheFact::RunNextFilter()
+{
+//1.取出一个过滤规则
+ nsresult rv = m_filters->GetFilterAt(m_curFilterIndex++, getter_AddRefs(m_curFilter));
+}
 </code></pre>
