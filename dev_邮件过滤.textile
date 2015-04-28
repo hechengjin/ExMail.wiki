@@ -117,11 +117,36 @@ nsresult nsMsgFilterAfterTheFact::RunNextFilter()
  nsresult rv = m_filters->GetFilterAt(m_curFilterIndex++, getter_AddRefs(m_curFilter));
 }
 
-nsMsgSearchSession::TimerCallback(nsITimer *aTimer, void *aClosure)
- if (searchSession->m_idxRunningScope < searchSession->m_scopeList.Length())
-nsMsgSearchSession::NotifyListenersDone(nsresult aStatus)
+void nsMsgSearchSession::TimerCallback(nsITimer *aTimer, void *aClosure)
+{
+searchSession->TimeSlice(&done);
+}
+nsresult nsMsgSearchScopeTerm::TimeSlice (bool *aDone)
+{
+  return m_adapter->Search(aDone);
+}
+nsresult nsMsgSearchOfflineMail::Search (bool *aDone)
+{
+err = MatchTermsForSearch (msgDBHdr, m_searchTerms, charset.get(), m_scope, m_db, &expressionTree, &match);
+ AddResultElement (msgDBHdr);
+}
+nsMsgSearchOfflineMail::AddResultElement (nsIMsgDBHdr *pHeaders)
+{
+searchSession->AddSearchHit(pHeaders, scopeFolder);
+}
+nsMsgSearchSession::AddSearchHit(nsIMsgDBHdr *aHeader,
+                                               nsIMsgFolder *aFolder)
+{
+listener->OnSearchHit(aHeader, aFolder);
+}
+nsMsgFilterAfterTheFact::OnSearchHit(nsIMsgDBHdr *header, nsIMsgFolder *folder)
+{
+m_searchHits.AppendElement(msgKey);
+  m_searchHitHdrs->AppendElement(header, false);
+}
+
 nsMsgFilterAfterTheFact::OnSearchDone(nsresult status)
-if (continueExecution)
-    return m_searchHits.IsEmpty() ? RunNextFilter() : ApplyFilter();
-nsMsgFilterAfterTheFact::ApplyFilter(bool *aApplyMore)
+{
+ return m_searchHits.IsEmpty() ? RunNextFilter() : ApplyFilter();
+}
 </code></pre>
