@@ -121,5 +121,7 @@ nsMsgSearchSession::TimerCallback(nsITimer *aTimer, void *aClosure)
  if (searchSession->m_idxRunningScope < searchSession->m_scopeList.Length())
 nsMsgSearchSession::NotifyListenersDone(nsresult aStatus)
 nsMsgFilterAfterTheFact::OnSearchDone(nsresult status)
+if (continueExecution)
+    return m_searchHits.IsEmpty() ? RunNextFilter() : ApplyFilter();
 nsMsgFilterAfterTheFact::ApplyFilter(bool *aApplyMore)
 </code></pre>
