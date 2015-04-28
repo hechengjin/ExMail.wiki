@@ -127,6 +127,7 @@ nsresult nsMsgSearchScopeTerm::TimeSlice (bool *aDone)
 }
 nsresult nsMsgSearchOfflineMail::Search (bool *aDone)
 {
+    err = OpenSummaryFile ();//如果是根节点，这里会打开失败。
 err = MatchTermsForSearch (msgDBHdr, m_searchTerms, charset.get(), m_scope, m_db, &expressionTree, &match);
  AddResultElement (msgDBHdr);
 }
