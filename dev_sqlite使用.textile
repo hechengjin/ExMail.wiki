@@ -1,0 +1,48 @@
+1.sqlite查询过程跟踪
+<pre><code>
+ var myListener = {
+onQueryCompleted: function myListener_onQueryCompleted(aCollection) {
+//返回查询结果集进行处理
+}
+};
+调用查询
+var query = Gloda.newQuery(Gloda.NOUN_MESSAGE);
+         query.attachmentTypes();//"image/gif"
+        var collection = query.getCollection(myListener);
+
+query.js
+getCollection: function gloda_query_getCollection(aListener, aData, aArgs) {
+     this.completed = false;
+     return this._nounDef.datastore.queryFromQuery(this, aListener, aData,
+              /* aExistingCollection */ null, /* aMasterCollection */ null,
+              aArgs);
+datastore.js
+ queryFromQuery: function gloda_ds_queryFromQuery(aQuery, aListener,
+{
+return this._queryFromSQLString(sqlString, boundArgs, nounDef, aQuery,
+         aListener, aListenerData, aExistingCollection, aMasterCollection);
+}
+_queryFromSQLString: function gloda_ds__queryFromSQLString(aSqlString,
+      aBoundArgs, aNounDef, aQuery, aListener, aListenerData,
+      aExistingCollection, aMasterCollection) {
+collection = new GlodaCollection(aNounDef, [], aQuery, aListener,
+                                       aMasterCollection);
+      GlodaCollectionManager.registerCollection(collection);
+}
+
+collection.js
+function GlodaCollection(aNounDef, aItems, aQuery, aListener,
+{
+this._listener = aListener || null;
+}
+GlodaCollection.prototype = {
+ _onQueryCompleted: function gloda_coll_onQueryCompleted() {
+    this.query.completed = true;
+    if (this._listener && this._listener.onQueryCompleted)
+      this._listener.onQueryCompleted(this);
+  }
+}
+registerCollection: function gloda_colm_registerCollection(aCollection) {
+collections.push(Cu.getWeakReference(aCollection));
+}
+</code></pre>
