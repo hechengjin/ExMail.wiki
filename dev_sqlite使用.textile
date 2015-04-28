@@ -42,7 +42,14 @@ GlodaCollection.prototype = {
       this._listener.onQueryCompleted(this);
   }
 }
-registerCollection: function gloda_colm_registerCollection(aCollection) {
-collections.push(Cu.getWeakReference(aCollection));
+datastore.js
+let QueryFromQueryResolver = {
+onQueryCompleted: function(aCollection) {
+    let originColl = aCollection.completionShifter ?
+      aCollection.completionShifter.shift() : aCollection.data;
+    if (originColl.deferredCount <= 0) {
+      originColl._onQueryCompleted();
+    }
+  },
 }
 </code></pre>
