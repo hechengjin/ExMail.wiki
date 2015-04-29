@@ -1,2 +1,0 @@
-1.日程log
-calendar.debug.log

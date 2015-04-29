@@ -1,0 +1,7 @@
+1.增加自定义日志js
+var ac = Components.classes["@mozilla.org/steel/application;1"]
+    .getService(Components.interfaces.steelIApplication).console;
+
+2.模块开关
+a.日程开关
+calendar.debug.log
