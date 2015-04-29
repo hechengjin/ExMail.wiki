@@ -50,3 +50,27 @@ calItipEmailTransport.js
 sendItems: Sending Email...
 
 </code></pre>
+
+2.存储日历过程跟踪
+SELECT * FROM cal_events; //事件
+SELECT * FROM cal_properties //地点
+SELECT * FROM cal_attendees //与会人信息
+calStorageCalendar.js
+
+initDB: function cSC_initDB()
+ this.mInsertEvent = this.mDB.createStatement(
+writeEvent: function cSC_writeEvent(item, olditem, flags)
+{this.prepareStatement(this.mInsertEvent);
+ this.setDateParamHelper(ip, "event_start", item.startDate);}
+ writeItem: function cSC_writeItem(item, olditem){ this.writeEvent(item, olditem, flags);}
+flushItem: function cSC_flushItem(item, olditem) {this.writeItem(item, olditem);}
+adoptItem: function cSC_adoptItem(aItem, aListener){
+ this.flushItem(parentItem, null);
+}
+doModifyItem: function cSC_doModifyItem(aNewItem, aOldItem, aListener, offlineFlag)
+{
+this.flushItem(modifiedItem, aOldItem);
+}
+addItem: function cSC_addItem(aItem, aListener) {
+return this.adoptItem(newItem, aListener);
+}
