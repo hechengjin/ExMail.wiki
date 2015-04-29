@@ -11,7 +11,18 @@ b.点接受的处理流程
 ltnImipBar.executeAction('ACCEPTED')
 imip-bar.js
 executeAction: function ltnExecAction(partStat) {
+  //下面实现发送邮件功能并加入到本地日程
+    ltnImipBar.actionFunc(opListener, partStat);
 }
+接受按钮的响应及动态按钮事件和显示内容的动态设置
+setupOptions: function setupOptions(itipItem, rc, actionFunc, foundItems)
+{
+ for each (let button in ["button1", "button2", "button3"]) {
+buttonElement.setAttribute("oncommand",
+                                           "ltnImipBar.executeAction('" + data[button].actionMethod + "')");
+ }
+}
+什么时候调用setupOptions
 calItipEmailTransport.js
 sendItems: Sending Email...
 
