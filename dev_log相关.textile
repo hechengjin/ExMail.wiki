@@ -1,6 +1,8 @@
 1.增加自定义日志js
 var ac = Components.classes["@mozilla.org/steel/application;1"]
     .getService(Components.interfaces.steelIApplication).console;
+var endTime = new Date();
+        ac.log("search load time: " + (endTime.getTime() - beginTime.getTime()));
 
 2.模块开关
 a.日程开关
