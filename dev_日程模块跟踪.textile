@@ -1,0 +1,18 @@
+1.对会议邀请的支持
+<pre><code>
+a.源码中含有如下内容的邮件
+Content-Type: text/calendar;method=REQUEST;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+BEGIN:VCALENDAR
+....
+END:VCALENDAR
+b.点接受的处理流程
+ltnImipBar.executeAction('ACCEPTED')
+imip-bar.js
+executeAction: function ltnExecAction(partStat) {
+}
+calItipEmailTransport.js
+sendItems: Sending Email...
+
+</code></pre>
