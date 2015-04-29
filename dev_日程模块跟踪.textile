@@ -68,9 +68,9 @@ calStorageCalendar.js
     },
  // void adoptItem( in calIItemBase aItem, in calIOperationListener aListener );
     adoptItem: function cSC_adoptItem(aItem, aListener) {
+//完成存储到数据库
  this.flushItem(parentItem, null);
-
-        // notify the listener
+        // notify the listener  完成邮件发送
         this.notifyOperationComplete(aListener,
                                      Components.results.NS_OK,
                                      Components.interfaces.calIOperationListener.ADD,
