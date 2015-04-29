@@ -52,7 +52,7 @@ sendItems: Sending Email...
 </code></pre>
 
 2.存储日历过程跟踪
-SELECT * FROM cal_events; //事件
+<pre><code>SELECT * FROM cal_events; //事件
 SELECT * FROM cal_properties //地点
 SELECT * FROM cal_attendees //与会人信息
 calStorageCalendar.js
@@ -74,3 +74,5 @@ this.flushItem(modifiedItem, aOldItem);
 addItem: function cSC_addItem(aItem, aListener) {
 return this.adoptItem(newItem, aListener);
 }
+
+calStorageCalendar.addItem</code></pre>
