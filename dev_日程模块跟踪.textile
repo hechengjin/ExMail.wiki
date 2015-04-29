@@ -32,7 +32,19 @@ processItipItem: function cal_itip_processItipItem(itipItem, optionsFunc) {
 ItipItemFinderFactory.findItem(itemList[0].id, itipItem, optionsFunc);
 }
 跟踪observe什么时候发生!
-if (topic == "onItipItemCreation") {
+if (topic == "onItipItemCreation") 
+
+ load: function ltnImipOnLoad() {
+ Services.obs.addObserver(ltnImipBar, "onItipItemCreation", false);
+}
+ unload: function ltnImipOnUnload() {
+Services.obs.removeObserver(ltnImipBar, "onItipItemCreation");
+}
+lightningTextCalendarConverter.js
+function ltnMimeConverter()
+ convertToHTML: function lmcCTH(contentType, data) {
+observer.notifyObservers(null, "onItipItemCreation", 0);
+}
 跟踪onOperationComplete什么时候触发
 calItipEmailTransport.js
 sendItems: Sending Email...
