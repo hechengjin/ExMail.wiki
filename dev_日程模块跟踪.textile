@@ -49,8 +49,19 @@ function ltnMimeConverter()
  convertToHTML: function lmcCTH(contentType, data) {
 observer.notifyObservers(null, "onItipItemCreation", 0);
 }
-跟踪onOperationComplete什么时候触发
-calItipEmailTransport.js
+imip-bar.js
+executeAction: function ltnExecAction(partStat) {
+  //下面实现发送邮件功能并加入到本地日程
+    ltnImipBar.actionFunc(opListener, partStat);
+}
+上面的代码对应执行
+ let action = function(opListener, partStat) {
+return newItem.calendar.addItem(newItem, (method == "REQUEST")
+                                                            ? new ItipOpListener(opListener, null)
+                                                            : opListener);
+｝
+
+
 sendItems: Sending Email...
 
 </code></pre>
