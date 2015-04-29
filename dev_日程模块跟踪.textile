@@ -23,6 +23,15 @@ buttonElement.setAttribute("oncommand",
  }
 }
 什么时候调用setupOptions
+observe: function ltnImipBar_observe(subject, topic, state)
+{
+cal.itip.processItipItem(itipItem, ltnImipBar.setupOptions);
+}
+calItipUtils.jsm
+processItipItem: function cal_itip_processItipItem(itipItem, optionsFunc) {
+ItipItemFinderFactory.findItem(itemList[0].id, itipItem, optionsFunc);
+}
+跟踪onOperationComplete什么时候触发
 calItipEmailTransport.js
 sendItems: Sending Email...
 
