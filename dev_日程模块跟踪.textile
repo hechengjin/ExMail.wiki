@@ -31,6 +31,10 @@ calItipUtils.jsm
 processItipItem: function cal_itip_processItipItem(itipItem, optionsFunc) {
 ItipItemFinderFactory.findItem(itemList[0].id, itipItem, optionsFunc);
 }
+processFoundItems: function processFoundItems() 
+{
+op(opListener, partStat); //实现会议的入库和发送
+}
 跟踪observe什么时候发生!
 if (topic == "onItipItemCreation") 
 
