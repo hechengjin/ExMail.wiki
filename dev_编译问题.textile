@@ -1,0 +1,12 @@
+1.代码放svn上编译不过
+<pre><code>当把所有代码都与svn关联的时候，make会出错，错误来源在ldap部分，里面有一行命令：
+cmd /c perl xxxxx /c/xxx/xxxxx
+类似这样的。/c 是cmd命令的选项开关，当后面的部分也含有/c的时候，会以/c为分隔符，把命令截断。因此这里要用引号刮起来，如：
+cmd /c "perl xxxxx /c/xxx/xxxxx"</code></pre>
+
+2.bad file number
+<pre><code></code></pre>
+
+3.[Errno 13]Permission denied
+<pre><code>IOError: [Errno 13] Permission denied: '../../mozilla/dist/manifests/mail/compon
+ents\\calCompositeCalendar.manifest'</code></pre>
