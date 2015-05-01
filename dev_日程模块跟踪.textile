@@ -1,3 +1,6 @@
+CalDAV RFC4791 传输同步协议？
+iCalendar 报文协议？
+
 I.会议邀请的格式ics
 http://tools.ietf.org/html/rfc2445
 源码中含有如下内容的邮件
