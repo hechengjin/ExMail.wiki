@@ -1,0 +1,50 @@
+1.观察者模式实现通知处理
+<pre><code>对应通讯录导入完成后，更新通讯录人员列表的情况：
+通讯录导入[客户支付了订单款项 即添加新联系人这个主题]，邮件列表更新[财务需要开具发票]{，出纳需要记账，配送员需要配货。}
+通讯录导入:code
+// 通知通讯录更新
+          var observerService = Components.classes["@mozilla.org/observer-service;1"]
+                .getService(Components.interfaces.nsIObserverService);
+          observerService.notifyObservers(null, "addContact", null);
+邮件列表观察者：
+function OnLoadAddressBook()
+{
+.....
+  // 接受从主界面传来的添加联系人消息，更新通讯录页面
+  revAddContact();
+
+....
+}
+function revAddContact(){
+    var observerService = Components.classes["@mozilla.org/observer-service;1"]
+        .getService(Components.interfaces.nsIObserverService);
+    observerService.addObserver(addContactListener, "addContact", false);
+}
+var addContactListener = {
+  observe: function(subject, topic, data) {
+    // 如果在读信页添加联系人和自动保存通讯录中没有的联系人的时候，更新通讯录
+    if (topic == "addContact") {
+      let index = gAddressbookDirectoryList.getCurSelectedIndex();
+      let item = gAddressbookDirectoryList.getItemByIndex(index);
+      let list = GetDirectoryFromURI(item.listURI);
+      gAddressbookContactsList.reset();
+      gAddressbookContactsList.build(list);
+    }
+  }
+}</code></pre>
+
+2.基于上面通知，对象类型的传递
+<pre><code>var jsonObj = {};
+var observerService = Components.classes["@mozilla.org/observer-service;1"]
+                .getService(Components.interfaces.nsIObserverService);
+
+jsonObj.wrappedJSObject = jsonObj;
+observerService.notifyObservers(jsonObj, "JsonObjNotify", "");
+                                                                        
+接收时：
+observerService.addObserver(observer, "JsonObjNotify", false);
+observe: function(subject, topic, data) {
+        var jsonReceived = subject.wrappedJSObject;
+}
+https://developer.mozilla.org/en-US/docs/wrappedJSObject
+</code></pre>
