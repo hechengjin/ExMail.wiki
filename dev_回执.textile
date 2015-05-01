@@ -1,0 +1,16 @@
+1.回执时获取发件人的地址
+
+<pre><code>
+mailWindowOverlay.js
+function SendMDNResponse()
+{
+//自定义获取选中邮件和当前邮件账号的方法
+let msgHdr = gFolderDisplay.selectedMessages[0];
+			let currentEmail = gFolderDisplay.selectedMessage.folder.server.prettyName;
+//回执默认流程
+gMessageNotificationBar.mdnGenerator.userAgreed();
+		gMessageNotificationBar.updateMsgNotificationBar(kMsgNotificationMDN, false);
+}
+</code></pre>
+
+2.发送回执有没有保存到已发送里
