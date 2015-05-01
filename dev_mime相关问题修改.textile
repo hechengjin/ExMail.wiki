@@ -24,3 +24,12 @@ part的值 imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=
               PR_Free(name);
             }
 </code></pre>
+
+2.针对text/x-card类型的特殊处理，写信时，如果系统已经识别并处理成text/x-card格式，则又将text/x-card格式转为 text/plain格式---针对问题当收到的邮件中含有text/x-card类型时，转发不会出现这个类型的附件  和utf8编码的修改有什么关系？？
+---thunderbird在正文中对含有Adress_20150501.vcf(vcf格式的附件)进行了内嵌解析,转发时不会再加上这个vcf附件
+<pre><code>MimeObject *mime_create (const char *content_type, MimeHeaders *hdrs,...)
+
+  // 如果发现当前的mime内容类型是text/x-vcard，直接修改其类型为text/plain
+  // 这样转发的时候会将text/x-vcard类型的vcard附件直接放到写信页中
+  if (PL_strcasecmp(content_type, "text/x-vcard") == 0) 
+	  content_type = "text/plain";</code></pre>
