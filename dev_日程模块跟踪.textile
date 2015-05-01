@@ -13,6 +13,8 @@ iCalendar 简介
 iCalendar，简称“iCal”，是“日历数据交换”的标准（RFC 2445），该标准提供了一种公共的数据格式用于存储关于日历方面的信息，比如事件、约定、待办事项等。它不仅允许用户通过电子邮件发送会议或者待办事件等，也允许独立使用，而不局限于某种传输协议。
 目前，所有流行日历工具比如：Lotus Notes、Outlook、GMail 和 Apple 的 iCal 都支持 iCalendar 标准，其文件扩展名为 .ical、.ics、.ifb 或者 .icalendar。C&S（Calendaring and Scheduling） 核心对象是一系列日历和行程安排信息。通常情况下，这些日历和行程信息仅仅包含一个 iCalendar 组件（iCalendar 组件分为 Events(VEVENT)、To-do(VTODO)、Journal(VJOURNAL)、Free/busy time (VFREEBUSY)、VTIMEZONE (time zones) 和 VALARM (alarms)），但是多个 iCalendar 组件可以被组织在一起。
 C&S 核心对象第一行必须是“BEGIN:VCALENDAR”, 并且最后行必须是“END:VCALENDAR”。在这两行之间主要是由一系列日历属性和一个或者多个 iCalendar 组件组成。
+</code></pre>
+
 下面看一个例子，它表示发生在 1997 年七月十四日下午五点与 1997 年七月十五日四点之间的事件“Bastille Day Party”。
 BEGIN:VCALENDAR                   ------ 起始
 VERSION:2.0                       ------ 版本
@@ -23,7 +25,7 @@ DTEND:19970715T040000Z            ------ 事件结束时间
 SUMMARY:Bastille Day Party        ------ 事件概要
 DESCRIPTION:content               ------ 事件描述
 END:VEVENT                        ------ 事件结束
-END:VCALENDAR                     ------ 结束</code></pre>
+END:VCALENDAR                     ------ 结束
 
 1.对会议邀请的支持
 <pre><code>
