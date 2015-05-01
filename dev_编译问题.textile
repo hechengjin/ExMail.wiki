@@ -13,5 +13,5 @@ ents\\calCompositeCalendar.manifest'</code></pre>
 
 4.转换到 COFF 期间失败: 文件无效或损坏
 查找是否有两个cvtres.exe。一个是C:\Program Files(x86)\Microsoft Visual Studio 10.0\vc\bin\cvtres.exe， 另一个是C:\Windows\Microsoft.NET\Framework\v
-4.0.30319\cvtres.exe。右键属性|详细信息 查看两者版本号，删除/重命名较旧的版本，或者重新设置Path变量。
+4.0.30319\cvtres.exe。右键属性|详细信息 查看两者版本号，删除/重命名较旧的版本，或者重新设置Path变量。用新的替换下旧的.
 
