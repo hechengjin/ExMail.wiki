@@ -1,6 +1,6 @@
-1.加载邮件时如内嵌图片的显示对应的url,如果文件名中含有?，要替换成%3f以支持url访问规则
+1.加载邮件时如内嵌图片的显示对应的url,如果文件名中含有?，要替换成%3f以支持url访问规则---这种修改会造成附件名显示乱码
 <pre><code>
-
+./mailnews/mime/src/mimehdrs.cpp
   nsCAutoString result;
   nsCAutoString csName(name);
   csName.ReplaceSubstring("?","%3f");
@@ -12,6 +12,15 @@
    if (PL_strchr(part, ' ') || PL_strchr(part, '>') || PL_strchr(part, '%'))
               temp = escape_for_mrel_subst(part);
 part的值 imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=1.1.2&filename=QQ??20150420163156.png
-
-
+</code></pre>
+目前正确的改法是注释了对文件名的处理
+<pre><code>
+./mailnews/mime/src/mimemrel.cpp
+ if (name)
+            {
+              //char *savePart = part;
+              //part = PR_smprintf("%s&filename=%s", savePart, name);
+              //PR_Free(savePart);
+              PR_Free(name);
+            }
 </code></pre>
