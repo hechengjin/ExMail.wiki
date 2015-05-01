@@ -147,3 +147,6 @@ calStorageCalendar.addItem</code></pre>
 a.会议接受后，默认发件人不正确，不能因为主日历中的设置，而自动采用,应由收件人决定
 b.已发送中产生了ics文件的附件
 c.自己接收后不会保存到已发送中。
+
+4.日志开关
+calendar.debug.log
