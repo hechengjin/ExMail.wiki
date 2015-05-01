@@ -87,3 +87,11 @@ nsMsgIncomingServer::GetFileValue(const char* aRelPrefName,
 
   rv = defaultsPrefBranch->GetIntPref(APPEND_ACCOUNTS_VERSION_PREF_NAME, &appendAccountsDefaultVersion);
   NS_ENSURE_SUCCESS(rv, rv);</code></pre>
+4.判断环境变量是否存在
+let masterPassBSet = Components.classes["@mozilla.org/preferences-service;1"]
+                    .getService(Components.interfaces.nsIPrefService)
+                    .getBranch(null).prefHasUserValue("my.masterPass"); 
+
+        if (!masterPassBSet) {
+            prefs.setCharPref("my.masterPass","");
+        }
