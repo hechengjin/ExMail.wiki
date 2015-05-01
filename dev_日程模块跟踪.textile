@@ -1,3 +1,13 @@
+I.会议邀请的格式ics
+源码中含有如下内容的邮件
+Content-Type: text/calendar;method=REQUEST;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+BEGIN:VCALENDAR
+保存文件为：invite.ics
+ iCalendar 文件类型  ---iCalendar是“日历数据交换”的标准（RFC 2445）
+http://www.calendarlabs.com/
+
 1.对会议邀请的支持
 <pre><code>
 a.源码中含有如下内容的邮件
