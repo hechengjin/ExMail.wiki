@@ -114,6 +114,9 @@ calStorageCalendar.js
 }
 
 sendItems: Sending Email...
+ _sendXpcomMail: function cietSXM(aToList, aSubject, aBody, aItem) {
+identity = aItem.targetCalendar.getProperty("imip.identity");
+ composeFields.from = identity.email;
 
 </code></pre>
 
