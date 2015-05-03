@@ -1,5 +1,178 @@
 1.读信
-<pre><code>
+<pre>//////////////////////////
+.\mailnews\mime\src\mimemoz2.cpp
+mime_display_stream_write (nsMIMESession *stream,
+return obj->clazz->parse_buffer((char *) buf, size, obj);
+.\mailnews\mime\src\mimeobj.cpp
+MimeObject_parse_buffer (const char *buffer, int32_t size, MimeObject *obj)
+{
+  NS_ASSERTION(!obj->closed_p, "object shouldn't be closed");
+  if (obj->closed_p) return -1;
+
+  return mime_LineBuffer (buffer, size,
+             &obj->ibuffer, &obj->ibuffer_size, &obj->ibuffer_fp,
+             true,
+             ((int (*) (char *, int32_t, void *))
+              /* This cast is to turn void into MimeObject */
+              obj->clazz->parse_line),
+             obj);
+}
+.\mailnews\mime\src\mimebuf.cpp
+mime_LineBuffer (const char *net_buffer, int32_t net_buffer_size,
+        char **bufferP, int32_t *buffer_sizeP, uint32_t *buffer_fpP,
+        bool convert_newlines_p,
+        int32_t (* per_line_fn) (char *line, uint32_t line_length,
+                    void *closure),
+        void *closure)
+{
+status = convert_and_send_buffer(*bufferP, *buffer_fpP,
+                       convert_newlines_p,
+                       per_line_fn, closure);
+}
+static int
+convert_and_send_buffer(char* buf, int length, bool convert_newlines_p,
+              int32_t (* per_line_fn) (char *line,
+                          uint32_t line_length,
+                          void *closure),
+              void *closure)
+{
+return (*per_line_fn)(buf, length, closure);
+}
+
+.\mailnews\mime\src\mimemsg.cpp
+MimeMessage_parse_line (const char *aLine, int32_t aLength, MimeObject *obj)
+{
+ /* If this line is blank, we're now done parsing headers, and should
+   examine our content-type to create our "body" part.
+   */
+  if (*line == '\r' || *line == '\n')
+  {
+    status = MimeMessage_close_headers(obj);
+    if (status < 0) return status;
+  }
+}
+
+static int
+MimeMessage_close_headers (MimeObject *obj)
+{
+MimeObject *body;
+ body = mime_create(ct, msg->hdrs, obj->options);
+
+ status = ((MimeContainerClass *) obj->clazz)->add_child (obj, body);
+}
+static int
+MimeMessage_add_child (MimeObject *parent, MimeObject *child)
+{
+	return ((MimeContainerClass*)&MIME_SUPERCLASS)->add_child (parent, child); //.\mailnews\mime\src\mimecont.cpp MimeContainer_add_child (MimeObject *parent, MimeObject *child)
+}
+
+
+.\mailnews\mime\src\mimei.cpp
+MimeObject *
+mime_create (const char *content_type, MimeHeaders *hdrs,
+       MimeDisplayOptions *opts, bool forceInline /* = false */)
+{
+clazz = mime_find_class(content_type, hdrs, opts, false);
+}
+
+------------mime_find_class---------------
+MimeObjectClass *
+mime_find_class (const char *content_type, MimeHeaders *hdrs,
+         MimeDisplayOptions *opts, bool exact_match_p)
+{
+html_as:
+       0 = allow all available classes
+       1 = Use hardcoded blacklist to avoid rendering (incoming) HTML
+       2 = ... and images
+       3 = ... and some other uncommon content types
+       4 = show all body parts
+       100 = Use hardcoded whitelist to avoid even more bugs(buffer overflows).
+           This mode will limit the features available (e.g. uncommon
+           attachment types and inline images) and is for paranoid users.
+ opts->format_out:
+ const long nsMimeMessageSplitDisplay = 0;
+   const long nsMimeMessageHeaderDisplay = 1;
+   const long nsMimeMessageBodyDisplay = 2;
+   const long nsMimeMessageQuoting = 3;
+   const long nsMimeMessageBodyQuoting = 4;
+   const long nsMimeMessageRaw = 5;
+   const long nsMimeMessageDraftOrTemplate = 6;
+   const long nsMimeMessageEditorTemplate = 7;
+   const long nsMimeMessagePrintOutput = 9;
+   const long nsMimeMessageSaveAs = 10;
+   const long nsMimeMessageSource = 11;
+   const long nsMimeMessageFilterSniffer = 12;
+   const long nsMimeMessageDecrypt = 13;
+   const long nsMimeMessageAttach = 14;
+   const long nsMimeUnknown = 15;
+获取配置信息进行格式化参数处理
+nsIPrefBranch *prefBranch = GetPrefBranch(opts);
+//垃圾邮件简单处理
+html_as = 3; // 3 == Simple HTML
+//查找外部提供的 external content handler plugin，如针对Content-Type: text/calendar;会调用lightning扩展提供解析后的html表格，更好的显示calendar格式的内容
+MimeObjectClass *clazz = 0;
+  MimeObjectClass *tempClass = 0;
+  if ((tempClass = mime_locate_external_content_handler(content_type, &ctHandlerInfo)) != NULL)
+  {
+  msgHdr->SetStringProperty("imip_method", (imip_method) ? imip_method : "nomethod");
+  }
+//其它为系统默认处理
+ bool basic_formatting = (html_as == 4) || (opts && opts->format_out == nsMimeOutput::nsMimeMessageAttach);
+"multipart/alternative"
+if      (!PL_strcasecmp(content_type+10,  "alternative"))
+        clazz = basic_formatting ? (MimeObjectClass *)&mimeMultipartMixedClass :
+          (MimeObjectClass *)&mimeMultipartAlternativeClass;
+          
+ int status = mime_classinit(clazz); //初始化
+}
+
+
+static int mime_classinit(MimeObjectClass *clazz)
+{
+	// First initialize the superclass.
+	 status = mime_classinit(clazz->superclass);
+/* Now run each of the superclass-init procedures in turn,
+   parentmost-first. */
+	  status = mime_classinit_1(clazz, clazz);
+}
+
+static int
+mime_classinit_1(MimeObjectClass *clazz, MimeObjectClass *target)
+{
+ return clazz->class_initialize(target);
+}
+
+//设置回调函数
+static int
+MimeMultipartAlternativeClassInitialize(MimeMultipartAlternativeClass *clazz)
+{
+  MimeObjectClass    *oclass = (MimeObjectClass *)    clazz;
+  MimeMultipartClass *mclass = (MimeMultipartClass *) clazz;
+  PR_ASSERT(!oclass->class_initialized);
+  oclass->initialize       = MimeMultipartAlternative_initialize;
+  oclass->finalize         = MimeMultipartAlternative_finalize;
+  oclass->parse_eof        = MimeMultipartAlternative_parse_eof;
+  mclass->create_child     = MimeMultipartAlternative_create_child;
+  mclass->parse_child_line = MimeMultipartAlternative_parse_child_line;
+  mclass->close_child      = MimeMultipartAlternative_close_child;
+  return 0;
+}
+--------------------------------------
+
+.\mailnews\mime\src\mimemalt.cpp
+MimeMultipartAlternative_create_child(MimeObject *obj)
+MimeMultipartAlternative_display_cached_part(MimeObject *obj,
+                                             MimeHeaders *hdrs,
+                                             MimePartBufferData *buffer,
+                                             bool do_display)
+
+.\mailnews\mime\src\mimeenc.cpp
+MimeDecoderWrite (MimeDecoderData *data, const char *buffer, int32_t size,
+          int32_t *outSize)
+{
+ case mime_Base64:
+    return mime_decode_base64_buffer (data, buffer, size, outSize);
+}<code>
 
 </code></pre>
 
