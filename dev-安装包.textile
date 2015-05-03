@@ -23,7 +23,26 @@ NO_ZIP_EXTENSIONS = minimize@exmail.cn \
 @BINPATH@/distribution/extensions/calc@richinfo.cn/components/calCompositeCalendar.manifest
 还会出现
 getCompositeCalendar.mObject = Components.classes["@mozilla.org/calendar/calendar;1?type=composite"]
-                                                 .createInstance(Components.interfaces.calICompositeCalendar);创建失败的问题</code></pre>
+                                                 .createInstance(Components.interfaces.calICompositeCalendar);创建失败的问题
+解决方法，把extensions的目录名称改一下就能复制过去了，对应的引用它的chrome.manifest文件中也要改一下
+</code></pre>
+
+client.mk
+
+ifndef MAKE
+MAKE := gmake
+endif
+
+\mail\installer\Makefile.in
+
+installer: removed-files
+ifdef INSTALLER_DIR
+	$(MAKE) -C $(INSTALLER_DIR)
+endif
+
+
+-C  进入指定目录再执行make命令
+
   
 
 2.安装包的制作7zSD.sfx文件相关
