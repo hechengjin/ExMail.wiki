@@ -1,3 +1,16 @@
+1.把文件打包进安装程序中的相关问题
+源码中添加扩展的方法
+a.将扩展放到mail\app\profile\extensions目录下,如default@skin.richinfo.cn
+b.在\mail\app\profile\extensions\Makefile.in文件中加入
+EXTENSIONS = \
+  default@skin.richinfo.cn \
+  $(NULL)
+//上面路径设置的是xpi形式的，会在obj_ExMail\mozilla\dist\bin\distribution\extensions下生成的default@skin.richinfo.cn.xpi
+NO_ZIP_EXTENSIONS = minimize@richinfo.cn \
+  $(NULL)
+  
+
+2.安装包的制作7zSD.sfx文件相关
 ExMail\mozilla\other-licenses\7zstub\src\7zip\Bundles\SFXSetup-moz\SFXSetup-moz.dsp  打开这个工程文件
 修改对应的资源文件 resource.h resource.rc 等
 
