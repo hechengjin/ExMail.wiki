@@ -33,3 +33,109 @@ part的值 imap://13342978053@imap.139.com:143/fetch%3EUID%3E/INBOX%3E2211?part=
   // 这样转发的时候会将text/x-vcard类型的vcard附件直接放到写信页中
   if (PL_strcasecmp(content_type, "text/x-vcard") == 0) 
 	  content_type = "text/plain";</code></pre>
+
+3.ics会议邀请解析过程,及不过解析出text/html内容的修改
+<pre><code>
+ics读信页面解析过程
+
+
+lightningTextCalendarConverter.js
+
+function ltnMimeConverter() {
+}
+
+ltnMimeConverter.prototype = {
+ classID: Components.ID("{c70acb08-464e-4e55-899d-b2c84c5409fa}"),
+
+    QueryInterface: XPCOMUtils.generateQI([Components.interfaces.nsISimpleMimeConverter]),
+
+    classInfo: XPCOMUtils.generateCI({
+        classID: Components.ID("{c70acb08-464e-4e55-899d-b2c84c5409fa}"),
+        contractID: "@mozilla.org/lightning/mime-converter;1",
+        classDescription: "Lightning text/calendar handler",
+        interfaces: [Components.interfaces.nsISimpleMimeConverter]
+    }),
+    
+ createHtml: function createHtml(event, aNewItipItem) {
+   let doc = cal.xml.parseFile("chrome://lightning/content/lightning-invitation.xhtml");
+   headerDescr.textContent = this.getItipHeader(aNewItipItem);
+ }
+
+convertToHTML: function lmcCTH(contentType, data){
+   // Create the HTML string for display
+         return cal.xml.serializeDOM(this.createHtml(event, itipItem));
+ }
+}
+var NSGetFactory = XPCOMUtils.generateNSGetFactory([ltnMimeConverter]);
+
+上面组件实现了nsISimpleMimeConverter接口
+
+根据contractID: "@mozilla.org/lightning/mime-converter;1",进行查找，看哪里调用了
+lightningTextCalendarConverter.manifest    这个文件中下面的内容不注册，则连按钮也不会出现了，注册了正文内容也跟着改变了
+ component {c70acb08-464e-4e55-899d-b2c84c5409fa} lightningTextCalendarConverter.js
+ contract @mozilla.org/lightning/mime-converter;1 {c70acb08-464e-4e55-899d-b2c84c5409fa}
+ category simple-mime-converters text/calendar @mozilla.org/lightning/mime-converter;1
+
+根据simple-mime-converters进行查找
+/mailnews/mime/public/nsISimpleMimeConverter.idl 
+line 20 -- #define NS_SIMPLEMIMECONVERTERS_CATEGORY "simple-mime-converters"
+
+/mailnews/mime/src/mimei.cpp 
+ catman->GetCategoryEntry(NS_SIMPLEMIMECONVERTERS_CATEGORY,
+ 
+ /mailnews/mime/src/nsSimpleMimeConverterStub.cpp 
+catman->GetCategoryEntry(NS_SIMPLEMIMECONVERTERS_CATEGORY,
+
+\mailnews\mime\src\mimei.cpp
+ if ((tempClass = mime_locate_external_content_handler(content_type, &ctHandlerInfo)) != NULL)
+ 
+  msgHdr->SetStringProperty("imip_method", (imip_method) ? imip_method : "nomethod");
+  
+  ptr = (cthandler_struct *) PR_MALLOC(sizeof(cthandler_struct));
+ 
+  ctHandlerList->AppendElement(ptr);
+  
+  
+  nsICategoryManager
+  
+  
+\mailnews\mime\src\mimecont.cpp
+  
+  MimeContainer_add_child (MimeObject *parent, MimeObject *child)
+  
+  body->options = new MimeDisplayOptions;
+  
+  
+  MimeDecoderWrite (MimeDecoderData *data, const char *buffer, int32_t size,
+          int32_t *outSize)
+          {
+          case mime_Base64:
+    return mime_decode_base64_buffer (data, buffer, size, outSize);
+  case mime_QuotedPrintable:
+    return mime_decode_qp_buffer (data, buffer, size, outSize);
+  case mime_uuencode:
+    return mime_decode_uue_buffer (data, buffer, size, outSize);
+  case mime_yencode:
+  }
+    return mime_decode_yenc_buffer (data, buffer, size, outSize);
+    
+    
+    /////////////////.\mailnews\mime\src\mimemalt.cpp///////////
+    MimeMultipartAlternative_display_cached_part(obj,
+                                                   malt->buffered_hdrs[i],
+                                                   malt->part_buffers[i],
+                                                   do_display && (i == 0));
+                                                                                                     
+bool have_displayable, do_flush, do_display, in_attach;
+ char *ct = MimeHeaders_get (malt->buffered_hdrs[0], HEADER_CONTENT_TYPE, true, false);
+  printf("%s\n",ct);
+  
+   if  (!PL_strncasecmp( ct, "text/html", 9) ) {
+    /* Case 2 */
+    do_flush = true;
+    do_display = true;
+	printf("8888\n");
+  }
+
+
+</code></pre>
