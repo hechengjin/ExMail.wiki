@@ -1,13 +1,29 @@
 1.把文件打包进安装程序中的相关问题
 源码中添加扩展的方法
-a.将扩展放到mail\app\profile\extensions目录下,如default@skin.richinfo.cn
+a.将扩展放到mail\app\profile\extensions目录下,如default@skin.exmail.cn
 b.在\mail\app\profile\extensions\Makefile.in文件中加入
 EXTENSIONS = \
-  default@skin.richinfo.cn \
+  default@skin.exmail.cn \
   $(NULL)
-//上面路径设置的是xpi形式的，会在obj_ExMail\mozilla\dist\bin\distribution\extensions下生成的default@skin.richinfo.cn.xpi
-NO_ZIP_EXTENSIONS = minimize@richinfo.cn \
+//上面路径设置的是xpi形式的，会在obj_ExMail\mozilla\dist\bin\distribution\extensions下生成default@skin.exmail.cn.xpi
+NO_ZIP_EXTENSIONS = minimize@exmail.cn \
   $(NULL)
+//这个生成后不是xpi压缩形式的obj_ExMail\mozilla\dist\bin\distribution\extensions下产生文件夹minimize@exmail.cn
+
+将上面bin下的两个扩展打进安装包的方法
+源码路径下\mail\installer\package-manifest.in文件中加入
+@BINPATH@/distribution/extensions/default@skin.exmail.cn.xpi
+而非xpi形式的要分文件一个个写进行去
+@BINPATH@/distribution/extensions/minimize@exmail.cn/chrome/content/browser/browser.js
+@BINPATH@/distribution/extensions/minimize@exmail.cn/chrome/content/*.xul
+......
+一般情况下上面两种方法可以解决相关问题，对于加入日程扩展时出现了问题
+扩展中很多文件都不能复制到制作安装包的临时路径下obj_exmail\installer-stage\core\distribution\extensions
+如果package-manifest.in文件中加入
+@BINPATH@/distribution/extensions/calc@richinfo.cn/components/calCompositeCalendar.manifest
+还会出现
+getCompositeCalendar.mObject = Components.classes["@mozilla.org/calendar/calendar;1?type=composite"]
+                                                 .createInstance(Components.interfaces.calICompositeCalendar);创建失败的问题
   
 
 2.安装包的制作7zSD.sfx文件相关
