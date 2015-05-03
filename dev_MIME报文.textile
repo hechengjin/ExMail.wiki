@@ -24,6 +24,7 @@ b.  Quoted-printable编码
 Quoted-printable编码的目的也是将输入的信息转换成可打印的ASCII码字符，但它是根据信息的内容来决定是否进行编码，如果读入的字节处于33-60、62-126范围内的，这些都是可直接打印的ASCII字符，则直接输出，如果不是，则将该字节分为两个4bit，每个用一个16进制数字来表示，然后在前面加“=”，这样每个需要编码的字节会被转换成三个字符来表示。
 
 3.结构
+\mailnews\mime\src\mimei.h
 <pre><code>The class hierarchy is:
 
      MimeObject (abstract)
