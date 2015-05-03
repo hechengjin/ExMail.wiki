@@ -1,5 +1,5 @@
 1.把文件打包进安装程序中的相关问题
-源码中添加扩展的方法
+<pre><code>源码中添加扩展的方法
 a.将扩展放到mail\app\profile\extensions目录下,如default@skin.exmail.cn
 b.在\mail\app\profile\extensions\Makefile.in文件中加入
 EXTENSIONS = \
@@ -23,7 +23,7 @@ NO_ZIP_EXTENSIONS = minimize@exmail.cn \
 @BINPATH@/distribution/extensions/calc@richinfo.cn/components/calCompositeCalendar.manifest
 还会出现
 getCompositeCalendar.mObject = Components.classes["@mozilla.org/calendar/calendar;1?type=composite"]
-                                                 .createInstance(Components.interfaces.calICompositeCalendar);创建失败的问题
+                                                 .createInstance(Components.interfaces.calICompositeCalendar);创建失败的问题</code></pre>
   
 
 2.安装包的制作7zSD.sfx文件相关
