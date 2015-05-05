@@ -1,0 +1,68 @@
+1.rdf服务实现结构
+<pre><code>
+class RDFServiceImpl : public nsIRDFService,
+                       public nsSupportsWeakReference
+{
+protected:
+    PLDHashTable mResources; //通过key（imap://name001@imap.126.com）查找返回 PLDHashEntryHdr结构
+
+};
+
+</code></pre>
+
+<pre><code>
+struct PLDHashEntryHdr {
+   PLDHashNumber       keyHash;        /* every entry must begin like this */
+ };
+
+ typedef uint32_t PLDHashNumber;
+
+
+ struct PLDHashTable {
+     const PLDHashTableOps *ops;         /* virtual operations, see below */
+     void                *data;          /* ops- and instance-specific data */
+     int16_t             hashShift;      /* multiplicative hash shift */
+     uint8_t             maxAlphaFrac;   /* 8-bit fixed point max alpha */
+     uint8_t             minAlphaFrac;   /* 8-bit fixed point min alpha */
+     uint32_t            entrySize;      /* number of bytes in an entry */
+     uint32_t            entryCount;     /* number of entries in table */
+     uint32_t            removedCount;   /* removed entry sentinels in table */
+     uint32_t            generation;     /* entry storage generation number */
+     char                *entryStore;    /* entry storage */
+ #ifdef PL_DHASHMETER
+     struct PLDHashStats {
+         uint32_t        searches;       /* total number of table searches */
+         uint32_t        steps;          /* hash chain links traversed */
+         uint32_t        hits;           /* searches that found key */
+         uint32_t        misses;         /* searches that didn't find key */
+         uint32_t        lookups;        /* number of PL_DHASH_LOOKUPs */
+         uint32_t        addMisses;      /* adds that miss, and do work */
+         uint32_t        addOverRemoved; /* adds that recycled a removed entry */
+         uint32_t        addHits;        /* adds that hit an existing entry */
+         uint32_t        addFailures;    /* out-of-memory during add growth */
+         uint32_t        removeHits;     /* removes that hit, and do work */
+         uint32_t        removeMisses;   /* useless removes that miss */
+         uint32_t        removeFrees;    /* removes that freed entry directly */
+         uint32_t        removeEnums;    /* removes done by Enumerate */
+         uint32_t        grows;          /* table expansions */
+         uint32_t        shrinks;        /* table contractions */
+         uint32_t        compresses;     /* table compressions */
+         uint32_t        enumShrinks;    /* contractions after Enumerate */
+     } stats;
+ #endif
+ };
+
+ struct PLDHashTableOps {
+     /* Mandatory hooks.  All implementations must provide these. */
+     PLDHashAllocTable   allocTable;
+     PLDHashFreeTable    freeTable;
+     PLDHashHashKey      hashKey;
+     PLDHashMatchEntry   matchEntry;
+     PLDHashMoveEntry    moveEntry;
+     PLDHashClearEntry   clearEntry;
+     PLDHashFinalize     finalize;
+ 
+     /* Optional hooks start here.  If null, these are not called. */
+     PLDHashInitEntry    initEntry;
+ };
+</code></pre>
