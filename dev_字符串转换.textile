@@ -9,3 +9,13 @@ int32_t nsPop3Protocol::ConvertServerKeyId(const char *pszKeyId)
 	return atol(p);
 }
 </code></pre>
+
+2.nsCString字符串判断每个字符
+<pre><code>
+nsCString aURI;
+ nsACString::const_iterator p, end;
+    aURI.BeginReading(p);
+    aURI.EndReading(end);
+    while (p != end && IsLegalSchemeCharacter(*p))
+        ++p;
+</code></pre>
