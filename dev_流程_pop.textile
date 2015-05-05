@@ -1,0 +1,36 @@
+emailWizard.js
+validateAndFinish
+self.finish();
+finish : function()
+{
+curAccount =createAccountInBackend(this.getConcreteConfig(), true, this._email);
+let folder = curAccount.incomingServer.rootMsgFolder;
+    let server = curAccount.incomingServer;
+if ("imap" == server.type) {
+else if ("pop3" == server.type) {
+this.startPop3FetchMsg(server, folder);{ server.getNewMessages(folder, null, null);}
+}
+createInBackend.js
+createAccountInBackend
+{
+//创建收信服务
+var accountManager = Cc["@mozilla.org/messenger/account-manager;1"]
+                       .getService(Ci.nsIMsgAccountManager);
+var inServer = accountManager.createIncomingServer
+//创建发信服务
+outServer = smtpManager.createSmtpServer();
+//创建identity 
+var identity = accountManager.createIdentity();
+//创建账号并记录收信服务器不同于验证过程，验证过程没有这步
+var account = accountManager.createAccount();
+account.incomingServer = inServer; // will create folder
+//设置账号的identity 
+account.addIdentity(identity);
+
+setFolders(identity, inServer);
+//保存账号信息
+accountManager.saveAccountInfo();
+
+return account;
+
+}
