@@ -1,0 +1,15 @@
+1.动态调整mime报文解析后，再DOM中的显示位置
+如：multipart/alternative下的内容顺序为：text/plain  text/html   text/calendar对于这种情况，如何做到渲染后calendar放到最上面的位置然后是html的内容
+
+2.邮件列表重构要考虑的方案
+
+如果从底层改造邮件列表，至少要涉及到nsTreeContentView.cpp、nsTreeBodyFrame.cpp、nsMsgDBView.cpp三个文件。
+要了解其渲染机制，原生的tree控件支持标签、宽/窄模式切换、会话邮件等功能。
+考虑先重写一个与tree同等功能的mailtree，以熟悉其它实现机理，并专项用于邮件列表，防止修改不当造成对正常树的影响。
+
+3.分文件存储
+分析出imap分文件存储的机制，并应用于pop
+
+4.mime报文编解码模块的整体分析
+
+5.
