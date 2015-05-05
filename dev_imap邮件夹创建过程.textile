@@ -31,6 +31,84 @@ m_incomingServer = aIncomingServer;
 bool pop3Server = false;
 //4.验证服务器
 aIncomingServer->GetValid(&serverValid);
+其实这里在前端js中已经设置为true了
+createInBackend.js   inServer.valid = true;
+会调用下面的过程获取这个值
+NS_IMPL_SERVERPREF_BOOL(nsMsgIncomingServer, Valid, "valid")
+nsMsgIncomingServer::GetBoolValue(const char *prefname,
+//5.获取根目录
+nsCOMPtr<nsIMsgFolder> rootFolder;
+    rv = aIncomingServer->GetRootFolder(getter_AddRefs(rootFolder));
+}
+</code></pre>
+
+
+创建根邮件夹
+<pre><code>
+nsMsgIncomingServer::CreateRootFolder()
+{
+//1.获取URI:// construct <localStoreType>://[<username>@]<hostname
+  rv = GetServerURI(serverUri);  如：imap://name001@imap.126.com
+//获取相应的rdf资源，不存在则创建server资源
+ nsCOMPtr<nsIRDFResource> serverResource;
+  rv = rdf->GetResource(serverUri, getter_AddRefs(serverResource));
+/// interface nsIRDFResource : nsIRDFNode
+/// interface nsIRDFNode : nsISupports
+
+//nsCOMPtr <nsIMsgFolder> m_rootFolder;
+// make incoming server know about its root server folder so we
+  // can find sub-folders given an incoming server.
+  m_rootFolder = do_QueryInterface(serverResource, &rv);
 
 }
+</code></pre>
+
+ rdf->GetResource
+<pre><code>
+nsCOMPtr<nsIFactory> factory;
+factory = do_GetClassObject(contractID.get()); //@mozilla.org/rdf/resource-factory;1?name=imap
+mLastFactory = factory;
+mLastURIPrefix = Substring(begin, p); //imap
+ nsIRDFResource *result; //获取rdf资源实例
+ rv = factory->CreateInstance(nullptr, NS_GET_IID(nsIRDFResource), (void**) &result);
+//初始化实例uri,并注册到rdf server
+rv = result->Init(flatURI.get());
+
+//进一步跟踪进入 为什么会进入到这里？？？
+nsMsgDBFolder::Init(const char* aURI) //imap://name001@imap.126.com
+{
+rv = nsRDFResource::Init(aURI);
+return CreateBaseMessageURI(nsDependentCString(aURI));
+}
+//再跟踪nsRDFResource::Init
+nsRDFResource::Init(const char* aURI)//imap://name001@imap.126.com
+{
+ mURI = aURI;
+nsresult rv = CallGetService(kRDFServiceCID, &gRDFService);
+return gRDFService->RegisterResource(this, true);
+}
+//注册的this为nsIRDFResource,为什么还会含有nsImapMailFolder接口的实现？
+RDFServiceImpl::RegisterResource(nsIRDFResource* aResource, bool aReplace)
+{
+const char* uri;//imap://name001@imap.126.com
+    rv = aResource->GetValueConst(&uri);
+//没有查找到就添加
+ PLDHashEntryHdr *hdr =
+        PL_DHashTableOperate(&mResources, uri, PL_DHASH_LOOKUP);
+hdr = PL_DHashTableOperate(&mResources, uri, PL_DHASH_ADD);
+//弱引用？？？
+ ResourceHashEntry *entry = static_cast<ResourceHashEntry *>(hdr);
+    entry->mResource = aResource;
+    entry->mKey = uri;
+}
+</code></pre>
+CreateBaseMessageURI
+<pre><code>
+\mailnews\imap\src\nsImapMailFolder.cpp
+nsCString mBaseMessageURI; //The uri with the message scheme
+nsresult nsImapMailFolder::CreateBaseMessageURI(const nsACString& aURI)
+{
+  return nsCreateImapBaseMessageURI(aURI, mBaseMessageURI);
+}
+ //imap-message://name001@imap.126.com 
 </code></pre>
