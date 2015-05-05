@@ -1,0 +1,6 @@
+1.打开从winmail.dat中解析出来的图片时，提示“无法保存 C:\DOCUME~1\hecj\LOCALS~1\Temp\OlM_fIWa.jpg.part，因为无法读取源文件。”
+.\mozilla\uriloader\exthandler\nsExternalHelperAppService.cpp
+if (prompter && type != kReadError)
+                {
+                  prompter->Alert(title, msgText);
+                }
