@@ -66,3 +66,9 @@ struct PLDHashEntryHdr {
      PLDHashInitEntry    initEntry;
  };
 </code></pre>
+
+<pre><code>
+121 struct ResourceHashEntry : public PLDHashEntryHdr {
+122     const char *mKey;
+123     nsIRDFResource *mResource;
+</code></pre>
