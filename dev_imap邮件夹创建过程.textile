@@ -1,0 +1,22 @@
+<pre><code>
+前端js文件 createInBackend.js
+function createAccountInBackend(config, isPublicEmailAddr, curEmailAddr)
+var account = accountManager.createAccount();
+  account.incomingServer = inServer; // will create folder  调用下面c++代码
+会进入邮件夹创建
+nsMsgAccount::SetIncomingServer(nsIMsgIncomingServer *aIncomingServer)
+
+根据上面总结js到C++代码的查找方法：
+由accountManager.createAccount();查看对应的c++实现
+nsMsgAccountManager::CreateAccount(nsIMsgAccount **_retval)
+根据参数接口查看接口声明
+interface nsIMsgAccount : nsISupports {
+attribute nsIMsgIncomingServer incomingServer;
+}
+对其中的incomingServer进行赋值，则会调用对应的C++的set方法:SetIncomingServer
+搜索查找对应的实现文件
+/mailnews/base/src/nsMsgAccount.cpp
+nsMsgAccount::SetIncomingServer(nsIMsgIncomingServer *aIncomingServer)
+</code></pre>
+
+
