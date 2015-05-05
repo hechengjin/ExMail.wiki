@@ -4,3 +4,12 @@ if (prompter && type != kReadError)
                 {
                   prompter->Alert(title, msgText);
                 }
+
+
+2.隐藏winmail.dat附件
+if( displayName == "winmail.dat" && attachment.contentType == "application/ms-tnef")
+      	item.setAttribute("hidden", true);
+
+3.防止附件列表折叠
+var numAttachments = currentAttachments.length;
+    if (numAttachments > 1 && validHeight == 1 && currentAttachments[0].displayName != "winmail.dat") { validHeight = 29 };
