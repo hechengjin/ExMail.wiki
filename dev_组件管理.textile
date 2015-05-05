@@ -1,0 +1,10 @@
+1.组件服务获取
+<pre><code>
+ if (gRDFServiceRefCnt++ == 0) {
+        nsresult rv = CallGetService(kRDFServiceCID, &gRDFService);
+        if (NS_FAILED(rv)) return rv;
+    }
+
+mozilla/xpcom/glue/nsComponentManagerUtils.cpp
+mozilla/xpcom/glue/nsComponentManagerUtils.h
+</code></pre>
