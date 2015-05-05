@@ -19,4 +19,18 @@ attribute nsIMsgIncomingServer incomingServer;
 nsMsgAccount::SetIncomingServer(nsIMsgIncomingServer *aIncomingServer)
 </code></pre>
 
+<pre><code>
+nsMsgAccount::SetIncomingServer(nsIMsgIncomingServer *aIncomingServer)
+{
+//1.设置账号的incomingserver  即：mail.account.account1.server = server1 类似
+ nsresult rv = aIncomingServer->GetKey(key);
+ m_prefs->SetCharPref("server", key.get());
+//2.记录incomingserver
+m_incomingServer = aIncomingServer;
+//3.判断服务器类型
+bool pop3Server = false;
+//4.验证服务器
+aIncomingServer->GetValid(&serverValid);
 
+}
+</code></pre>
