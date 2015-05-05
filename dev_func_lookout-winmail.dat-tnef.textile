@@ -7,6 +7,7 @@ if (prompter && type != kReadError)
 
 
 2.隐藏winmail.dat附件
+msgHdrViewOverlay.js
 if( displayName == "winmail.dat" && attachment.contentType == "application/ms-tnef")
       	item.setAttribute("hidden", true);
 
