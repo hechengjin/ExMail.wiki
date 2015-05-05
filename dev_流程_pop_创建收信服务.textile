@@ -11,6 +11,13 @@ nsMsgAccountManager::CreateIncomingServer(const nsACString&  username,
                                           nsIMsgIncomingServer **_retval)
 {
 nsresult rv = LoadAccounts();
+ rv = createKeyedServer(key, username, hostname, type, _retval);
+nsCString defaultStore;
+    m_prefs->GetCharPref("mail.serverDefaultStoreContractID", getter_Copies(defaultStore));
+    (*_retval)->SetCharValue("storeContractID", defaultStore);
+
+"mail.serverDefaultStoreContractID"  @mozilla.org/msgstore/berkeleystore;1
+"mail.server.server1.storeContractID"  @mozilla.org/msgstore/berkeleystore;1
 }
 
 nsMsgAccountManager::LoadAccounts()
@@ -58,7 +65,7 @@ createKeyedAccount(accountsArray, getter_AddRefs(account))) || !account)    // n
 nsCOMPtr<nsISupportsArray> identities;
     account->GetIdentities(getter_AddRefs(identities));
 
-//创建账号服务
+//11.创建账号服务
 rv = account->CreateServer();
 ｛
 //即通过AccountManager服务获取到之前创建的服务，然后与账号的m_incomingServer变量关联,并通知NotifyServerLoaded
@@ -72,8 +79,37 @@ nsCOMPtr<nsIMsgAccountManager> accountManager =
   m_incomingServer = server;
   accountManager->NotifyServerLoaded(server);
 ｝
-
+//12.重复账号处理
+dupAccounts
+ //13.本地服务账号创建
+"mail.accountmanager.localfoldersserver"
+rv = GetIncomingServer(localFoldersServerKey, getter_AddRefs(server));
+{
+ return createKeyedServer(key, username, hostname, serverType, _retval);
+{
+FindRealServer(username, hostname, type, port, getter_AddRefs(existingServer));
+m_incomingServers.Put(key, server);
+// now add all listeners that are supposed to be
+  // waiting on root folders
+  nsCOMPtr<nsIMsgFolder> rootFolder;
+  rv = server->GetRootFolder(getter_AddRefs(rootFolder));
+  mFolderListeners->EnumerateForwards(addListenerToFolder,
+                                      (void *)(nsIMsgFolder*)rootFolder);
+}
+}
+ nsCOMPtr<nsIMsgAccount> account; //创建本地账号
+        (void) CreateAccount(getter_AddRefs(account));
 }
 
 
+</code></pre>
+
+createKeyedServer(key, username, hostname, type, _retval);
+
+<pre><code>
+nsMsgAccountManager::createKeyedServer(const nsACString& key,
+nsCOMPtr<nsIMsgIncomingServer> server =
+           do_CreateInstance(serverContractID.get(), &rv);
+ FindRealServer(username, hostname, type, port, getter_AddRefs(existingServer));
+  m_incomingServers.Put(key, server);
 </code></pre>
