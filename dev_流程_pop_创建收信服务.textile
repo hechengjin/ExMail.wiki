@@ -1,0 +1,79 @@
+var accountManager = Cc[“@mozilla.org/messenger/account-manager;1”]
+.getService(Ci.nsIMsgAccountManager);
+var inServer = accountManager.createIncomingServer
+
+<pre><code>
+var inServer = accountManager.createIncomingServer
+nsMsgAccountManager.cpp  //创建后台C++中的内存对象与js对应
+nsMsgAccountManager::CreateIncomingServer(const nsACString&  username,
+                                          const nsACString& hostname,
+                                          const nsACString& type,
+                                          nsIMsgIncomingServer **_retval)
+{
+nsresult rv = LoadAccounts();
+}
+
+nsMsgAccountManager::LoadAccounts()
+{
+//1.mailSession的作用
+nsCOMPtr<nsIMsgMailSession> mailSession = do_GetService(NS_MSGMAILSESSION_CONTRACTID, &rv);
+    mailSession->AddFolderListener(this, nsIFolderListener::added |
+                                         nsIFolderListener::removed |
+                                         nsIFolderListener::intPropertyChanged);
+//2.biff service 的作用
+nsCOMPtr<nsIMsgBiffManager> biffService =
+           do_GetService(NS_MSGBIFFMANAGER_CONTRACTID, &rv);
+biffService->Init();
+
+//3.purge service的作用
+nsCOMPtr<nsIMsgPurgeService> purgeService =
+           do_GetService(NS_MSGPURGESERVICE_CONTRACTID, &rv);
+purgeService->Init();
+
+//4.integration service 的作用
+nsCOMPtr<nsIMessengerOSIntegration> integrationService =
+           do_GetService(NS_MESSENGEROSINTEGRATION_CONTRACTID, &rv);
+//5.通过mail.accountmanager.accounts配置中存储的所有账号信息获取账号进入点
+nsCString accountList;
+rv = m_prefs->GetCharPref(PREF_MAIL_ACCOUNTMANAGER_ACCOUNTS, getter_Copies(accountList));
+//6.关于预加载账号
+mailnews.js
+pref("mailnews.append_preconfig_accounts.version", 1); //预加载账号的版本号配置 
+
+mail.accountmanager.appendaccounts  //预加载账号 逗号分隔的帐户列表  参考mail.accountmanager.accounts里的配置
+
+判断默认配置mailnews.js和当前配置prefs.js的不同，以确认预加载账号的更新
+//7.解析账号列表(字符串转为数组)，加载每个账号
+nsTArray<nsCString> accountsArray;
+  ParseString(accountList, ACCOUNT_DELIMITER, accountsArray);
+去重复及判断是否存在m_accounts中
+nsCOMPtr<nsISupportsArray> m_accounts;
+
+//8.创建账号
+createKeyedAccount(accountsArray, getter_AddRefs(account))) || !account)    // nsCOMPtr<nsIMsgAccount> account = do_CreateInstance(kMsgAccountCID, &rv);
+
+//9. secondsToLeaveUnavailable 和 timeFoundUnavailable 配置
+
+//10.identities加载
+nsCOMPtr<nsISupportsArray> identities;
+    account->GetIdentities(getter_AddRefs(identities));
+
+//创建账号服务
+rv = account->CreateServer();
+｛
+//即通过AccountManager服务获取到之前创建的服务，然后与账号的m_incomingServer变量关联,并通知NotifyServerLoaded
+nsCOMPtr<nsIMsgAccountManager> accountManager =
+           do_GetService(NS_MSGACCOUNTMANAGER_CONTRACTID, &rv);
+  NS_ENSURE_SUCCESS(rv, rv);
+  nsCOMPtr<nsIMsgIncomingServer> server;
+  rv = accountManager->GetIncomingServer(serverKey, getter_AddRefs(server));
+  NS_ENSURE_SUCCESS(rv, rv);
+  // store the server in this structure
+  m_incomingServer = server;
+  accountManager->NotifyServerLoaded(server);
+｝
+
+}
+
+
+</code></pre>
