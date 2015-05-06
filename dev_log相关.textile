@@ -24,3 +24,6 @@ ParseMailbox  nsParseMailbox.cpp
 nsRDFService  nsRDFService.cpp
 
 HelperAppService  nsExternalHelperAppService.cpp
+
+
+MsgPurge   \mailnews\base\src\nsMsgPurgeService.cpp
