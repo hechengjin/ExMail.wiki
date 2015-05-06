@@ -1,3 +1,22 @@
+1.通过rdf获取folderResource、nsIMsgIncomingServer、nsIMsgFolder、nsIImapIncomingServer
+<pre><code>
+ nsCOMPtr<nsIRDFService> rdf(do_GetService("@mozilla.org/rdf/rdf-service;1", &rv));
+   nsCOMPtr<nsIRDFResource> folderResource;
+//folderURI:  imap://name001@limap.sf-express.com
+  rv = rdf->GetResource(folderURI, getter_AddRefs(folderResource));
+nsCOMPtr <nsIMsgFolder> folder = do_QueryInterface(folderResource);
+ nsCOMPtr <nsIMsgIncomingServer> server;
+  rv = folder->GetServer(getter_AddRefs(server));
+//从server中获取构建好的Junk邮件夹   folderURI.Append("/Junk"); imap://name001@limap.sf-express.com/Junk
+nsCOMPtr<nsIMsgFolder> junkFolder;
+  folderURI.Append("/Junk");
+  if (NS_SUCCEEDED(server->GetMsgFolderFromURI(nullptr, folderURI,
+                                               getter_AddRefs(junkFolder))) &&
+      junkFolder)
+    junkFolder->GetURI(folderURI);
+
+</code></pre>
+
 1.rdf服务实现结构
 <pre><code>
 class RDFServiceImpl : public nsIRDFService,
