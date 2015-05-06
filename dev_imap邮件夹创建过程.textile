@@ -43,6 +43,42 @@ nsCOMPtr<nsIMsgFolder> rootFolder;
  mFolderListeners->EnumerateForwards(addListenerToFolder,
                                       (void *)(nsIMsgFolder*)rootFolder);
 }
+
+ //为所有监听邮件夹的对象发送根邮件夹添加通知
+    nsCOMPtr<nsIFolderListener> mailSession =
+             do_GetService(NS_MSGMAILSESSION_CONTRACTID, &rv);
+    NS_ENSURE_SUCCESS(rv, rv);
+    mailSession->OnItemAdded(nullptr, rootFolder);
+    {
+    nsMsgMailSession::OnItemAdded(nsIMsgFolder *aParentItem,
+    nsMsgAccountManager::OnItemAdded(nsIMsgFolder *parentItem, nsISupports *item)
+    }
+    
+    //邮件消息通知
+    nsCOMPtr<nsIMsgFolderNotificationService> notifier(do_GetService(NS_MSGNOTIFICATIONSERVICE_CONTRACTID, &rv));
+    NS_ENSURE_SUCCESS(rv, rv);
+    notifier->NotifyFolderAdded(rootFolder);
+    {
+    nsMsgFolderNotificationService::NotifyFolderAdded(nsIMsgFolder *aFolder)
+    
+    }
+    //定时收信通知AddServerBiff
+     nsCOMPtr<nsIMsgAccountManager> accountManager = do_GetService(NS_MSGACCOUNTMANAGER_CONTRACTID, &rv);
+    if (NS_SUCCEEDED(rv))
+      accountManager->NotifyServerLoaded(aIncomingServer);
+		{
+		nsMsgBiffManager::AddServerBiff(nsIMsgIncomingServer *server)
+		}
+		
+		//强制创建子邮件夹并通知
+		  nsCOMPtr<nsISimpleEnumerator> enumerator;
+    rv = rootFolder->GetSubFolders(getter_AddRefs(enumerator));
+    while (NS_SUCCEEDED(enumerator->HasMoreElements(&hasMore)) && hasMore)
+    {
+    nsCOMPtr<nsIMsgFolder> msgFolder(do_QueryInterface(item));
+    mailSession->OnItemAdded(rootFolder, msgFolder);
+      notifier->NotifyFolderAdded(msgFolder);
+    }
 </code></pre>
 
 
