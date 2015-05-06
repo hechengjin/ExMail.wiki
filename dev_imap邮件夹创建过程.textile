@@ -146,3 +146,9 @@ nsresult nsImapMailFolder::CreateBaseMessageURI(const nsACString& aURI)
 }
  //imap-message://name001@imap.126.com 
 </code></pre>
+
+总结
+<pre><code>
+CreateRootFolder 只创建了根节点的nsImapMailFolder实例对象
+
+</code></pre>
