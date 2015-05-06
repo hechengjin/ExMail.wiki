@@ -47,3 +47,9 @@ int32_t maxConnections = 5; // default to be five
 获取不到连接加入队列
  m_urlQueue.AppendObject(aImapUrl);
     m_urlConsumers.AppendElement((void*)aConsumer);
+
+3.关键：如何判断出是来自界面的收信
+ nsImapAction imapAction;
+    m_runningUrl->GetImapAction(&imapAction);
+
+    if (imapAction == nsIImapUrl::nsImapMsgFetch)
