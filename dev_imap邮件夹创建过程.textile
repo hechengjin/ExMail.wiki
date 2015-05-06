@@ -57,7 +57,7 @@ nsMsgIncomingServer::CreateRootFolder()
 
 //nsCOMPtr <nsIMsgFolder> m_rootFolder;
 // make incoming server know about its root server folder so we
-  // can find sub-folders given an incoming server.
+  // can find sub-folders given an incoming server. 创建的这个对象已经实现了nsImapMailFolder接口
   m_rootFolder = do_QueryInterface(serverResource, &rv);
 
 }
@@ -68,7 +68,35 @@ nsMsgIncomingServer::CreateRootFolder()
 nsCOMPtr<nsIFactory> factory;
 factory = do_GetClassObject(contractID.get()); //@mozilla.org/rdf/resource-factory;1?name=imap
 /****************
-NS_RDF_RESOURCE_FACTORY_CONTRACTID
+/mozilla/rdf/base/public/rdf.h
+#define NS_RDF_RESOURCE_FACTORY_CONTRACTID "@mozilla.org/rdf/resource-factory;1"
+#define NS_RDF_RESOURCE_FACTORY_CONTRACTID_PREFIX NS_RDF_RESOURCE_FACTORY_CONTRACTID "?name="
+
+/mailnews/build/nsMailModule.cpp 
+{ NS_RDF_RESOURCE_FACTORY_CONTRACTID_PREFIX "imap", &kNS_IMAPRESOURCE_CID },
+ { &kNS_IMAPRESOURCE_CID, false, nullptr, nsImapMailFolderConstructor },
+ 
+ 
+ class nsImapMailFolder :  public nsMsgDBFolder,
+                           public nsIMsgImapMailFolder,
+                           public nsIImapMailFolderSink,
+                           public nsIImapMessageSink,
+                           public nsICopyMessageListener,
+                           public nsIMsgFilterHitNotify
+ { ...}
+ 
+ 
+ class NS_MSG_BASE nsMsgDBFolder: public nsRDFResource,
+                                  public nsSupportsWeakReference,
+                                  public nsIMsgFolder,
+                                  public nsIDBChangeListener,
+                                  public nsIUrlListener,
+                                  public nsIJunkMailClassificationListener,
+                                  public nsIMsgTraitClassificationListener
+ {...
+ }
+ 
+  class nsRDFResource : public nsIRDFResource { ...}
 *****************/
 mLastFactory = factory;
 mLastURIPrefix = Substring(begin, p); //imap
@@ -77,7 +105,7 @@ mLastURIPrefix = Substring(begin, p); //imap
 //初始化实例uri,并注册到rdf server
 rv = result->Init(flatURI.get());
 
-//进一步跟踪进入 为什么会进入到这里？？？
+//根据上面的继承关系，可发现，会先进行这个类的初始化
 nsMsgDBFolder::Init(const char* aURI) //imap://name001@imap.126.com
 {
 rv = nsRDFResource::Init(aURI);
@@ -90,7 +118,7 @@ nsRDFResource::Init(const char* aURI)//imap://name001@imap.126.com
 nsresult rv = CallGetService(kRDFServiceCID, &gRDFService);
 return gRDFService->RegisterResource(this, true);
 }
-//注册的this为nsIRDFResource,为什么还会含有nsImapMailFolder接口的实现？
+//注册的this为nsIRDFResource,根据上面的实现关系，可知道此对象已经实现了接口nsImapMailFolder
 RDFServiceImpl::RegisterResource(nsIRDFResource* aResource, bool aReplace)
 {
 const char* uri;//imap://name001@imap.126.com
