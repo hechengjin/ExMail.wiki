@@ -3,3 +3,44 @@
 <pre><code>
 2015-05-06 08:22:16.440000 UTC - 672[3c83338]: 7f55e90:limap.sf-express.com:S-333:ProcessCurrentURL:imap://name001@limap.sf-express.com:143/fetch%3EUID%3E/333%3E2682:  = currentUrl
 </code></pre>
+
+2.
+bool nsImapProtocol::ProcessCurrentURL()
+nsImapProtocol::ImapThreadMainLoop()
+{
+ while (!DeathSignalReceived())
+  {
+    if (ProcessCurrentURL())
+  }
+}
+nsImapProtocol::SetupWithUrl(nsIURI * aURL, nsISupports* aConsumer)
+
+nsImapProtocol::LoadImapUrl(nsIURI * aURL, nsISupports * aConsumer)
+
+
+nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
+{
+ nsCOMPtr<nsIImapProtocol> aProtocol;
+  nsresult rv = GetImapConnection(aImapUrl, getter_AddRefs(aProtocol));
+rv = aProtocol->LoadImapUrl(mailnewsurl, aConsumer);
+}
+nsImapIncomingServer::RetryUrl(nsIImapUrl *aImapUrl, nsIImapMockChannel *aChannel)
+{
+nsCOMPtr <nsIImapProtocol> protocolInstance;
+  rv = GetImapConnection(aImapUrl, getter_AddRefs(protocolInstance));
+}
+nsImapIncomingServer::LoadNextQueuedUrl(nsIImapProtocol *aProtocol, bool *aResult)
+{
+ rv = GetImapConnection(aImapUrl, getter_AddRefs(protocolInstance));
+rv = protocolInstance->LoadImapUrl(url, aConsumer);
+}
+
+nsCOMArray<nsIImapProtocol> m_connectionCache;
+nsImapIncomingServer::GetImapConnection(nsIImapUrl * aImapUrl,
+                                        nsIImapProtocol ** aImapConnection)
+{
+int32_t maxConnections = 5; // default to be five
+  rv = GetMaximumConnectionsNumber(&maxConnections);
+"mail.server.server1.max_cached_connections"
+
+}
