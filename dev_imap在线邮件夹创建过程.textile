@@ -1,0 +1,42 @@
+1.账号登录后：
+<pre><code>
+\mailnews\imap\src\nsImapProtocol.cpp
+TryToLogon
+3 login "name001@service.express.com" "a1a1a111"
+3 OK login completed
+DiscoverMailboxList()  --List
+5 xlist "" "*"
+* XLIST () "/" "INBOX"
+
+* XLIST (\Drafts) "/" "&g0l6P3ux-"
+
+* XLIST (\Sent) "/" "&XfJT0ZAB-"
+
+* XLIST (\Trash) "/" "&XfJSIJZk-"
+
+* XLIST (\Junk) "/" "&V4NXPpCuTvY-"
+
+* XLIST () "/" "Trash"
+
+* XLIST () "/" "333"
+
+* XLIST () "/" "222"
+
+* XLIST () "/" "11"
+
+5 OK xlist completed
+
+nsImapServerResponseParser::ParseIMAPServerResponse(const char *aCurrentCommand,
+nsImapServerResponseParser::response_data()
+nsImapServerResponseParser::mailbox_data()
+nsImapServerResponseParser::mailbox_list(bool discoveredFromLsub)
+void nsImapServerResponseParser::mailbox(nsImapMailboxSpec *boxSpec)  修改对应邮件夹关系 nsIMailboxSpec
+nsImapProtocol::DiscoverMailboxSpec(nsImapMailboxSpec * adoptedBoxSpec)
+ m_imapServerSink->PossibleImapMailbox(adoptedBoxSpec->mAllocatedPathName,
+                                                adoptedBoxSpec->mHierarchySeparator,
+                                                adoptedBoxSpec->mBoxFlags, &newFolder);
+nsImapIncomingServer::PossibleImapMailbox(const nsACString& folderPath,   ///创建相关邮件夹
+
+
+
+</code></pre>
