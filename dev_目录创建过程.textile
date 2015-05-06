@@ -1,0 +1,23 @@
+1.
+<pre><code>
+ nsCOMPtr<nsIRDFService> rdf(do_GetService("@mozilla.org/rdf/rdf-service;1", &rv));
+   nsCOMPtr<nsIRDFResource> folderResource;
+//folderURI:  imap://name001@limap.sf-express.com
+  rv = rdf->GetResource(folderURI, getter_AddRefs(folderResource));
+nsCOMPtr <nsIMsgFolder> folder = do_QueryInterface(folderResource);
+ nsCOMPtr <nsIMsgIncomingServer> server;
+  rv = folder->GetServer(getter_AddRefs(server));
+//从server中获取构建好的Junk邮件夹   folderURI.Append("/Junk"); imap://name001@limap.sf-express.com/Junk
+  folderURI.Append("/Junk");
+  if (NS_SUCCEEDED(server->GetMsgFolderFromURI(nullptr, folderURI,
+                                               getter_AddRefs(junkFolder))) &&
+      junkFolder)
+    junkFolder->GetURI(folderURI);
+
+nsImapIncomingServer::GetExistingMsgFolder(const nsACString& aURI,
+nsMsgDBFolder::GetChildWithURI(const nsACString& uri, bool deep, bool caseInsensitive, nsIMsgFolder ** child)
+nsImapMailFolder::GetSubFolders(nsISimpleEnumerator **aResult)
+CreateClientSubfolderInfo(NS_LITERAL_CSTRING("INBOX"), kOnlineHierarchySeparatorUnknown, 0, true);
+nsImapMailFolder::CreateClientSubfolderInfo(const nsACString& folderName,
+
+</code></pre>
