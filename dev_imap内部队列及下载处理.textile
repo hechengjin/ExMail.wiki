@@ -42,5 +42,8 @@ nsImapIncomingServer::GetImapConnection(nsIImapUrl * aImapUrl,
 int32_t maxConnections = 5; // default to be five
   rv = GetMaximumConnectionsNumber(&maxConnections);
 "mail.server.server1.max_cached_connections"
-
 }
+
+获取不到连接加入队列
+ m_urlQueue.AppendObject(aImapUrl);
+    m_urlConsumers.AppendElement((void*)aConsumer);
