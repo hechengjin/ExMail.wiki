@@ -149,6 +149,6 @@ nsresult nsImapMailFolder::CreateBaseMessageURI(const nsACString& aURI)
 
 总结
 <pre><code>
-CreateRootFolder 只创建了根节点的nsImapMailFolder实例对象
+CreateRootFolder 只创建了根节点的nsImapMailFolder实例对象，内部含有了nsCOMPtr<nsIRDFResource> folderResource;资源
 
 </code></pre>
