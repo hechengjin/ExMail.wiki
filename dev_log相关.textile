@@ -26,4 +26,4 @@ nsRDFService  nsRDFService.cpp
 HelperAppService  nsExternalHelperAppService.cpp
 
 
-MsgPurge   \mailnews\base\src\nsMsgPurgeService.cpp
+MsgPurge   \mailnews\base\src\nsMsgPurgeService.cpp  定期清理（压缩）服务
