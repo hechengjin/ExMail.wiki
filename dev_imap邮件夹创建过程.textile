@@ -39,7 +39,7 @@ nsMsgIncomingServer::GetBoolValue(const char *prefname,
 //5.获取根目录
 nsCOMPtr<nsIMsgFolder> rootFolder;
     rv = aIncomingServer->GetRootFolder(getter_AddRefs(rootFolder));
-//6.把mFolderListeners中所有要监听文件夹的监听，添加到此rootFolder中
+//6.把mFolderListeners中所有要监听文件夹的监听(即实现了nsIFolderListener这个接口的对象)，添加到此rootFolder中
  mFolderListeners->EnumerateForwards(addListenerToFolder,
                                       (void *)(nsIMsgFolder*)rootFolder);
 }
