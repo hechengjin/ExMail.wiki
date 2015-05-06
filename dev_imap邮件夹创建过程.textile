@@ -67,6 +67,9 @@ nsMsgIncomingServer::CreateRootFolder()
 <pre><code>
 nsCOMPtr<nsIFactory> factory;
 factory = do_GetClassObject(contractID.get()); //@mozilla.org/rdf/resource-factory;1?name=imap
+/****************
+NS_RDF_RESOURCE_FACTORY_CONTRACTID
+*****************/
 mLastFactory = factory;
 mLastURIPrefix = Substring(begin, p); //imap
  nsIRDFResource *result; //获取rdf资源实例
