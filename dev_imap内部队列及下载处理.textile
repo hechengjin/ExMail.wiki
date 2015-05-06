@@ -1,0 +1,5 @@
+1.
+关于下载邮件的url
+<pre><code>
+2015-05-06 08:22:16.440000 UTC - 672[3c83338]: 7f55e90:limap.sf-express.com:S-333:ProcessCurrentURL:imap://name001@limap.sf-express.com:143/fetch%3EUID%3E/333%3E2682:  = currentUrl
+</code></pre>
