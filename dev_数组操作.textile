@@ -4,3 +4,22 @@ nsIMsgFolder.idl
 var folders = Components.classes["@mozilla.org/supports-array;1"].createInstance(Components.interfaces.nsISupportsArray);
   folders.AppendElement(folder);
 </code></pre>
+
+2.c++中的数组
+<pre><code>
+nsCOMArray<nsIImapProtocol> m_connectionCache;
+删除
+nsIImapProtocol* aImapConnection
+m_connectionCache.RemoveObject(aImapConnection);
+循环
+int32_t cnt = m_connectionCache.Count();
+for (int32_t i = cnt - 1; i >= 0; i--)
+{
+connection = m_connectionCache[i];
+ //根据索引查询
+nsCOMPtr<nsIImapProtocol> otherConnection = do_QueryElementAt(m_connectionCache, j);
+}
+添加
+ m_connectionCache.AppendObject(protocolInstance);
+
+</code></pre>
