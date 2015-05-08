@@ -89,3 +89,9 @@ nsCOMPtr<nsIThread> thread = do_GetMainThread();
   }
 }
 </code></pre>
+
+3.来一个要运行的url后，对应的要转换成哪几个命令组合
+<pre><code>
+如：ProcessCurrentURL:imap://hechengjin@imap.richinfo.cn:143/fetch%3EUID%3E/INBOX%3E3141:  = 下载id为3141的邮件
+
+</code></pre>
