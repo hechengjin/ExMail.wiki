@@ -41,10 +41,43 @@ imapUrl->GetLocalFetchOnly(&localOnly);
 
  return imapServer->GetImapConnectionAndLoadUrl(imapUrl, nullptr);
 }
-//////////////////////////////
-nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
-                                                  nsISupports* aConsumer)
+/////线程连接内部对url的处理/////////////////////////
+nsImapProtocol::LoadImapUrl(nsIURI * aURL, nsISupports * aConsumer)
 {
- m_urlQueue.AppendObject(aImapUrl);
+//先尝试从本地缓存加载，成功则返回
+TryToRunUrlLocally(aURL, aConsumer)
+ return NS_OK;
+//设置成要运行的m_runningUrl
+rv = SetupWithUrl(aURL, aConsumer);
+}
+
+bool nsImapProtocol::TryToRunUrlLocally(nsIURI *aURL, nsISupports *aConsumer)
+{
+nsCOMPtr<nsIImapUrl> imapUrl(do_QueryInterface(aURL, &rv));
+//分解出此动作要获取的所有消息id列表
+imapUrl->GetListOfMessageIds(messageIdString);
+//根据消息id判断是否已经下载，直接从缓存加载
+ folder->HasMsgOffline(atoi(messageIdString.get()), &useLocalCache);
+}
+
+nsresult nsImapProtocol::SetupWithUrl(nsIURI * aURL, nsISupports* aConsumer)
+{
+m_runningUrl = do_QueryInterface(aURL, &rv);
+
+ m_runningUrl->GetMockChannel(getter_AddRefs(m_mockChannel));
+//没有连接的情况下创建连接
+if ( m_runningUrl && !m_transport ) 
+   { nsISocketTransportService   nsIProxyInfo  
+     rv = socketService->CreateTransport(&connectionType, connectionType != nullptr,
+                                            *socketHost, socketPort, proxyInfo,
+                                            getter_AddRefs(m_transport));
+//输入输出流设置
+ rv = m_transport->OpenInputStream(nsITransport::OPEN_BLOCKING, 0, 0, getter_AddRefs(m_inputStream));
+rv = m_transport->OpenOutputStream(nsITransport::OPEN_BLOCKING, 0, 0, getter_AddRefs(m_outputStream))
+
+nsCOMPtr<nsIThread> thread = do_GetMainThread();
+        m_transport->SetEventSink(sink, thread);
+
+  }
 }
 </code></pre>
