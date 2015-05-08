@@ -2,4 +2,49 @@
 "mail.check_all_imap_folders_for_new"  mailnews.js 默认为true收取所有邮件夹
 设置为false只收取收件箱
 
-2.
+2.把要下载的邮件放入队列时机
+<pre><code>
+a.界面点击
+nsImapIncomingServer::GetImapConnection(nsIImapUrl * aImapUrl,
+                                        nsIImapProtocol ** aImapConnection)
+{
+-------------------------------------------
+//先判断存在的连接是否能运行此url
+connection->CanHandleUrl(aImapUrl, &canRunUrlImmediately,&canRunButBusy);
+能运行则返回此连接
+*aImapConnection = connection;
+--------------------------------------------
+}
+NS_IMETHODIMP nsImapProtocol::CanHandleUrl(nsIImapUrl * aImapUrl,..)
+{
+
+}
+
+如果可运行则让此连接加载此url
+nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
+                                                  nsISupports* aConsumer)
+{
+nsresult rv = GetImapConnection(aImapUrl, getter_AddRefs(aProtocol));
+ nsCOMPtr<nsIMsgMailNewsUrl> mailnewsurl = do_QueryInterface(aImapUrl, &rv);
+  if (aProtocol)
+  rv = aProtocol->LoadImapUrl(mailnewsurl, aConsumer);
+}
+不能运行加入队列
+ m_urlQueue.AppendObject(aImapUrl);
+下次从队列中取出运行
+nsImapIncomingServer::LoadNextQueuedUrl(nsIImapProtocol *aProtocol, bool *aResult)
+b.后台自动下载
+nsresult nsImapMockChannel::ReadFromImapConnection()
+{
+ nsCOMPtr<nsIImapUrl> imapUrl = do_QueryInterface(m_url);
+imapUrl->GetLocalFetchOnly(&localOnly);
+
+ return imapServer->GetImapConnectionAndLoadUrl(imapUrl, nullptr);
+}
+//////////////////////////////
+nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
+                                                  nsISupports* aConsumer)
+{
+ m_urlQueue.AppendObject(aImapUrl);
+}
+</code></pre>
