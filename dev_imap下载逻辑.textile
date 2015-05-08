@@ -34,6 +34,14 @@ nsresult rv = GetImapConnection(aImapUrl, getter_AddRefs(aProtocol));
 下次从队列中取出运行
 nsImapIncomingServer::LoadNextQueuedUrl(nsIImapProtocol *aProtocol, bool *aResult)
 b.后台自动下载
+nsImapService::NewChannel(nsIURI *aURI, nsIChannel **aRetVal)
+{
+channel->SetURI(aURI);
+}
+nsImapMockChannel::SetURI(nsIURI* aURI)
+{
+ m_url = aURI;
+}
 nsresult nsImapMockChannel::ReadFromImapConnection()
 {
  nsCOMPtr<nsIImapUrl> imapUrl = do_QueryInterface(m_url);
