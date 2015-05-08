@@ -1,0 +1,4 @@
+1.创建账号后，什么也不动，默认下载哪些邮件夹？
+"mail.check_all_imap_folders_for_new"
+
+2.
