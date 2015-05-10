@@ -31,10 +31,17 @@ c.获取邮件体-----即邮件头是从新到旧
 478 UID fetch 7088,7098:7099 (UID RFC822.SIZE BODY.PEEK[])
 479 UID fetch 7079,7087 (UID RFC822.SIZE BODY.PEEK[])
 492 UID fetch 6927,6928,6930,6932,6939,6969,6982 (UID RFC822.SIZE BODY.PEEK[])
+</code></pre>
 
+nsImapProtocol.cpp文件内部，自动设置下一个要收取的url过程
+<pre><code>
+nsImapProtocol::ProcessSelectedStateURL()
+｛
+HeaderFetchCompleted();{m_autoSyncStateObj->OnNewHeaderFetchCompleted(keysToDownload);}
+｝
 
 </code></pre>
-nsImapProtocol.cpp文件内部，自动设置下一个要收取的url过程
+
 <pre><code>
 nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
 nsImapService::GetImapConnectionAndLoadUrl(nsIImapUrl *aImapUrl,
