@@ -93,5 +93,28 @@ nsCOMPtr<nsIThread> thread = do_GetMainThread();
 3.来一个要运行的url后，对应的要转换成哪几个命令组合
 <pre><code>
 如：ProcessCurrentURL:imap://hechengjin@imap.richinfo.cn:143/fetch%3EUID%3E/INBOX%3E3141:  = 下载id为3141的邮件
-
+ 1 capability
+4 select "INBOX"
+ 5 UID fetch 1:* (FLAGS)
+nsImapProtocol创建后，调用Initialize中启动线程
+sresult rv = NS_NewThread(getter_AddRefs(m_iThread), this);
+后面会通过下面函数设置url
+LoadImapUrl中调用 SetupWithUrl后设置  m_nextUrlReadyToRun = true;
+主要看线程中如何处理相关url
+nsImapProtocol::Run()
+{
+ImapThreadMainLoop();
+}
+nsImapProtocol::ImapThreadMainLoop()
+{
+ProcessCurrentURL()
+}
+bool nsImapProtocol::ProcessCurrentURL()
+{
+Log("ProcessCurrentURL", urlSpec.get(), (validUrl) ? " = currentUrl\n" : " is not valid\n");
+GetConnectionStatus()
+ Capability();
+StartTLS();
+TryToLogon();
+}
 </code></pre>
