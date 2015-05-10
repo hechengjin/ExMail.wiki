@@ -21,6 +21,10 @@ nsCOMPtr<nsIMsgIncomingServer> server = do_QueryReferent(m_server);
  rv = mailnewsUrl->GetServer(getter_AddRefs(server));
  nsCOMPtr <nsIMsgFolder> folder;
     mailnewsUrl->GetFolder(getter_AddRefs(folder));
+ nsresult rv;
+ nsCOMPtr<nsIMsgImapMailFolder> imapFolder = do_QueryInterface(folder, &rv);
+  NS_ENSURE_SUCCESS(rv, rv);
+
  if (folder)
 nsCOMPtr<nsIMsgDatabase> folderDB;
       nsCOMPtr<nsIDBFolderInfo> folderInfo;
