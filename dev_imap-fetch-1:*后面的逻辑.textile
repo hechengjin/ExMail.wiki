@@ -98,7 +98,17 @@ NS_IMETHODIMP nsAutoSyncState::GetNextGroupOfMessages(uint32_t aSuggestedGroupSi
                                                       uint32_t *aActualGroupSize, 
                                                       nsIMutableArray **aMessagesList)
 {
-
+ if (!mDownloadQ.IsEmpty()) //从队列中取出要下载邮件体的邮件id
+         nsCOMPtr<nsIMsgDBHdr> qhdr;
+        database->GetMsgHdrForKey(mDownloadQ[idx], getter_AddRefs(qhdr));
+//判断是否已经下载过
+ bool hasMessageOffline;
+        folder->HasMsgOffline(mDownloadQ[idx], &hasMessageOffline);
+        if (hasMessageOffline)
+          continue;
+//判断邮件大小，忽略0字节的邮件，并判断是否超过一次下载 的大小aSuggestedGroupSizeLimit，以方便一起组合下载。
+  uint32_t msgSize;
+        qhdr->GetMessageSize(&msgSize);
 *aMessagesList = group
 ｝
 
