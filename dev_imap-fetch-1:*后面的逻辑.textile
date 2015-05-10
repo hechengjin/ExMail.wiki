@@ -35,3 +35,51 @@ c.获取邮件体-----即邮件头是从新到旧
 
 </code></pre>
 nsImapProtocol.cpp文件内部，自动设置下一个要收取的url过程
+<pre><code>
+nsImapIncomingServer::GetImapConnectionAndLoadUrl(nsIImapUrl* aImapUrl,
+nsImapService::GetImapConnectionAndLoadUrl(nsIImapUrl *aImapUrl,
+nsImapService::GetMessageFromUrl(nsIImapUrl *aImapUrl,
+nsImapService::FetchMessage(nsIImapUrl *aImapUrl,
+
+
+nsImapService::DownloadMessagesForOffline(const nsACString &messageIds, 
+nsAutoSyncState::DownloadMessagesForOffline(nsIArray *aMessagesList)
+nsAutoSyncState::OnNewHeaderFetchCompleted(const nsTArray<nsMsgKey> &aMsgKeyList)
+nsImapMailFolder::HeaderFetchCompleted(nsIImapProtocol* aProtocol)
+
+
+////////////////再追messageIds////////
+
+nsImapService::DownloadMessagesForOffline(const nsACString &messageIds, 
+{
+ nsCOMPtr<nsIImapUrl> imapUrl;
+ rv = CreateStartOfImapUrl(EmptyCString(), getter_AddRefs(imapUrl), aFolder, nullptr,
+                            urlSpec, hierarchyDelimiter);
+}
+
+nsAutoSyncState::DownloadMessagesForOffline(nsIArray *aMessagesList)
+{
+nsCAutoString messageIds;
+ rv = nsImapMailFolder::BuildIdsAndKeyArray(aMessagesList, messageIds, msgKeys);  
+}
+
+
+////////////////再追aMessagesList////////
+
+nsAutoSyncManager::DownloadMessagesForOffline(nsIAutoSyncState *aAutoSyncStateObj, uint32_t aSizeLimit)
+｛
+ nsCOMPtr<nsIMutableArray> messagesToDownload;
+ rv = aAutoSyncStateObj->GetNextGroupOfMessages(mGroupSize, &totalSize, getter_AddRefs(messagesToDownload));
+｝
+
+NS_IMETHODIMP nsAutoSyncState::GetNextGroupOfMessages(uint32_t aSuggestedGroupSizeLimit, 
+                                                      uint32_t *aActualGroupSize, 
+                                                      nsIMutableArray **aMessagesList)
+{
+
+*aMessagesList = group
+｝
+
+ m_autoSyncStateObj->OnNewHeaderFetchCompleted(keysToDownload);
+ nsImapMailFolder::HeaderFetchCompleted(nsIImapProtocol* aProtocol)
+</code></pre>
