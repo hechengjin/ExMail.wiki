@@ -1,0 +1,37 @@
+1.邮件头收过程及其后
+<pre><code>
+
+a.
+6 UID fetch 1:* (FLAGS)
+* 1 FETCH (UID 2589 FLAGS (\Seen))
+.....
+* 2938 FETCH (UID 9523 FLAGS (\Seen))
+6 OK Fetch completed
+
+b.根据uid范围收取所有邮件的邮件头-----即邮件头是从旧到新
+7 UID fetch 2589:9523 (UID RFC822.SIZE FLAGS BODY.PEEK[HEADER.FIELDS (From To Cc Bcc Subject Date Message-ID Received Priority X-Priority References Newsgroups In-Reply-To Content-Type X-CLIENT-INFO)])
+......
+* 2937 FETCH (UID 9522 FLAGS (\Seen) RFC822.SIZE 58265 BODY[HEADER.FIELDS (From To Cc Bcc Subject Date Message-ID Received Priority X-Priority References Newsgroups In-Reply-To Content-Type X-CLIENT-INFO)] {669}
+From: =?UTF-8?B?6JKL5paH5paM?= <jiangwb@richinfo.cn>
+To: =?UTF-8?B?6ZOB5Zac5YWJ?= <tiexg@richinfo.cn>, zhaopengchao <zhaopengchao@richinfo.cn>
+Cc: =?UTF-8?B?5L2V5oiQ6L+b?= <hechengjin@richinfo.cn>
+Subject: =?UTF-8?B?Rnc6IFJlOiDmiJHlh4blpIflhpnkuIDkuKrnlKhYVUzmkK3lu7rlrqLmiLfnq69VSeeahOaWh+aho++8jOWkp+WutuS7gOS5iOW7uuiuru+8nw==?=
+Date: Fri, 8 May 2015 20:25:53 +0800
+Message-ID: <201505082025535047124@richinfo.cn>
+Received: from x230 (unknown[58.61.30.34])by rmsmtp-host002-12002 (RichMail) with SMTP id 2ee2554cab33042-02073;Fri, 08 May 2015 20:25:34 +0800 (CST)
+X-Priority: 3
+Content-Type: multipart/mixed;boundary="----=_001_NextPart881422113551_=----"
+
+)
+......
+7 OK Fetch completed
+c.获取邮件体-----即邮件头是从新到旧
+8 UID fetch 9522 (UID RFC822.SIZE BODY.PEEK[])
+中间也会出现连接在一起收的情况 ----根据邮件大小确认是否连在一起收???
+478 UID fetch 7088,7098:7099 (UID RFC822.SIZE BODY.PEEK[])
+479 UID fetch 7079,7087 (UID RFC822.SIZE BODY.PEEK[])
+492 UID fetch 6927,6928,6930,6932,6939,6969,6982 (UID RFC822.SIZE BODY.PEEK[])
+
+
+</code></pre>
+nsImapProtocol.cpp文件内部，自动设置下一个要收取的url过程
