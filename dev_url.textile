@@ -27,3 +27,13 @@ nsCOMPtr<nsIMsgDatabase> folderDB;
       folder->GetDBFolderInfoAndDB(getter_AddRefs(folderInfo), getter_AddRefs(folderDB));
 
 </code></pre>
+
+3.根据url解析出要下载邮件的id
+<pre><code>
+imap://hechengjin@imap.richinfo.cn:143/fetch>UID>/INBOX>3067   解析后为3067
+nsCString messageIds;
+          m_runningUrl->GetListOfMessageIds(messageIds);
+ uint32_t copyCount = CountMessagesInIdString(messageIdString.get());
+if (!messageIdString.IsEmpty() && !HandlingMultipleMessages(messageIdString))
+   folder->HasMsgOffline(atoi(messageIdString.get()), &useLocalCache);
+</code></pre>
