@@ -37,8 +37,23 @@ nsImapProtocol.cpp文件内部，自动设置下一个要收取的url过程
 <pre><code>
 nsImapProtocol::ProcessSelectedStateURL()
 ｛
+//头下载完成后，向下载体的队列mDownloadQ中加入要下载的邮件id
 HeaderFetchCompleted();{m_autoSyncStateObj->OnNewHeaderFetchCompleted(keysToDownload);}
 ｝
+nsAutoSyncState::OnNewHeaderFetchCompleted(const nsTArray<nsMsgKey> &aMsgKeyList)
+{
+PlaceIntoDownloadQ(aMsgKeyList);  
+}
+向下载队列mDownloadQ中追加元素
+nsAutoSyncState::PlaceIntoDownloadQ(const nsTArray<nsMsgKey> &aMsgKeyList)
+{
+  mDownloadQ.AppendElement(aMsgKeyList[idx]);
+ rv = autoSyncMgr->OnDownloadQChanged(this);
+ {DownloadMessagesForOffline(...)
+  }
+}
+
+
 
 </code></pre>
 
