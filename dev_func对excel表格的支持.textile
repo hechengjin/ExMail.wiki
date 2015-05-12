@@ -1,0 +1,7 @@
+1.excel表格中的内容复制到写信页中相关样式丢失
+<pre><code>
+a.增加.\mail\components\compose\content\HtmlInsertion.js 文件 别忘了在.\mail\components\compose\jar.mn中也加入
+b.在.\mail\components\compose\content\messengercompose.xul文件中引入上面文件
+c.在\mozilla\editor\libeditor\html\nsHTMLDataTransfer.cpp 文件中当插入excel内容时 发出通知
+表格的边框为什么没有？
+</code></pre>
