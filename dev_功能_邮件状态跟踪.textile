@@ -15,5 +15,5 @@ get text() {
 let unread = this._folder.getNumUnread(false);
 }
 }
-
+NS_IMETHODIMP nsMsgDBFolder::GetNumUnread(bool deep, int32_t *numUnread)
 </code></pre>
