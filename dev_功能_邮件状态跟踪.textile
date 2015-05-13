@@ -3,3 +3,7 @@
 邮件列表相关文件 messagelistoverlay.js hugelistbox.xml
 
 </code></pre>
+
+1.邮件下载过程中左侧树视图中显示未读邮件数量的增加
+<pre><code>
+</code></pre>
