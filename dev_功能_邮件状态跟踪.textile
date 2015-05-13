@@ -51,6 +51,13 @@ nsImapMailFolder::NormalEndHeaderParseStream(nsIImapProtocol *aProtocol, nsIImap
 {
 mDatabase->AddNewHdrToDB(newMsgHdr, true);
 }
+ nsParseMailMessageState::GetNewMsgHdr(nsIMsgDBHdr ** aMsgHeader)
+{
+*aMsgHeader = m_newMsgHdr
+}
+
+ nsParseMailMessageState::FinalizeHeaders()
+
  	xul.dll!nsMsgDatabase::MarkHdrReadInDB(nsIMsgDBHdr * msgHdr, bool bRead, nsIDBChangeListener * instigator)  行 2119	C++
  	xul.dll!nsMsgDatabase::MarkHdrRead(nsIMsgDBHdr * msgHdr, bool bRead, nsIDBChangeListener * instigator)  行 2574 + 0x11 字节	C++
  	xul.dll!nsImapMailFolder::NotifyMessageFlagsFromHdr(nsIMsgDBHdr * dbHdr, unsigned int msgKey, unsigned int flags)  行 5480	C++
