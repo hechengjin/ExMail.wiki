@@ -6,4 +6,14 @@
 
 1.邮件下载过程中左侧树视图中显示未读邮件数量的增加
 <pre><code>
+邮件夹树：folderTree  对应文件  messenger.xul  <tree id="folderTree" class="plain" flex="1" ..>
+msgMail3PaneWindow.js
+TreeView模型法，主界面左侧的帐户树就是用这种方法实现的。不管tree里有多少内容，用DOM探测器没法看到treechildren的子元素，因为js代码里已经使用了一个自定义的TreeView接管了tree的数据模型。对于左侧帐户树，这个TreeView就是定义在folderPane.js里的gFolderTreeView。TreeView里有很多接口，如rowCount, getCellText等，我们组织好自己的数据结构，正确地实现这些接口，tree控件就能按我们的实现渲染出来。
+
+ftvItem.prototype = {
+get text() {
+let unread = this._folder.getNumUnread(false);
+}
+}
+
 </code></pre>
