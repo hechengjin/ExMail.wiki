@@ -74,4 +74,9 @@ imapMessageFlagsType nsImapFlagAndUidState::GetMessageFlagsFromUID(uint32_t uid,
 {
 imapMessageFlagsType retFlags = (*foundIt) ? fFlags[*ndx] : kImapMsgSeenFlag;// kNoImapMsgFlag;
 }
+
+void nsImapServerResponseParser::msg_fetch()
+{
+
+}
 </code></pre>
