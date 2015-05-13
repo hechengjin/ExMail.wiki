@@ -16,3 +16,9 @@ user_pref(""pop3.partial.fetch.message"", false);"
 mail.server.server1.max_cached_connections    1
 
 mail.server.default.max_cached_connections     5
+
+nsImapFlagAndUidState.cpp
+ nsImapFlagAndUidState::GetMessageFlagsFromUID(uint32_t uid, bool *foundIt, int32_t *ndx)
+
+nsImapMailFolder.cpp
+nsImapMailFolder::GetMsgHdrsToDownload(bool *aMoreToDownload,
