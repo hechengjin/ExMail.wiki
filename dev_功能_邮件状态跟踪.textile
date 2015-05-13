@@ -69,4 +69,9 @@ nsImapMailFolder::TweakHeaderFlags(nsIImapProtocol* aProtocol, nsIMsgDBHdr *twea
    if (imap_flags & kImapMsgSeenFlag)
         newFlags |= nsMsgMessageFlags::Read;
 }
+
+imapMessageFlagsType nsImapFlagAndUidState::GetMessageFlagsFromUID(uint32_t uid, bool *foundIt, int32_t *ndx)
+{
+imapMessageFlagsType retFlags = (*foundIt) ? fFlags[*ndx] : kImapMsgSeenFlag;// kNoImapMsgFlag;
+}
 </code></pre>
