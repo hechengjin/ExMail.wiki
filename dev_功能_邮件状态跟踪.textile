@@ -45,4 +45,11 @@ nsMsgDatabase::IsHeaderRead(nsIMsgDBHdr *msgHdr, bool *pRead)
   hdr->GetRawFlags(&flags);
   *pRead = !!(flags & nsMsgMessageFlags::Read);
 }
+
+ 	xul.dll!nsMsgDatabase::MarkHdrReadInDB(nsIMsgDBHdr * msgHdr, bool bRead, nsIDBChangeListener * instigator)  行 2119	C++
+ 	xul.dll!nsMsgDatabase::MarkHdrRead(nsIMsgDBHdr * msgHdr, bool bRead, nsIDBChangeListener * instigator)  行 2574 + 0x11 字节	C++
+ 	xul.dll!nsImapMailFolder::NotifyMessageFlagsFromHdr(nsIMsgDBHdr * dbHdr, unsigned int msgKey, unsigned int flags)  行 5480	C++
+ 	xul.dll!nsImapMailFolder::SyncFlags(nsIImapFlagAndUidState * flagState)  行 5463	C++
+>	xul.dll!nsImapMailFolder::UpdateImapMailboxInfo(nsIImapProtocol * aProtocol, nsIMailboxSpec * aSpec)  行 2993	C++
+
 </code></pre>
