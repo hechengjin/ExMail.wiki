@@ -5,3 +5,14 @@ c.网络加载流程，涉及到的url，对应的执行的命令？会有冲突
 采用排队提前的方法，还是专开线程的方法 ？
 
 源码中有两种队列，线程外是url队列，线程内有根据已经下载完的邮件头对邮件体进行下载的队列不过是在nsAutoSyncState中的mDownloadQ中维护，现在的目的是在找到可以下载此邮件的线程后，调整其在下载队列中的顺序
+
+"user_pref(""mail.imap.hdr_chunk_size"", 200);
+user_pref(""mail.check_all_imap_folders_for_new"", false);//mailnews.js 默认为true收取所有邮件夹
+
+
+user_pref(""imap.partial.fetch.message"", false);
+user_pref(""pop3.partial.fetch.message"", false);"
+
+mail.server.server1.max_cached_connections    1
+
+mail.server.default.max_cached_connections     5
