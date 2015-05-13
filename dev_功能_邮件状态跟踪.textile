@@ -16,4 +16,20 @@ let unread = this._folder.getNumUnread(false);
 }
 }
 NS_IMETHODIMP nsMsgDBFolder::GetNumUnread(bool deep, int32_t *numUnread)
+{
+int32_t total = mNumUnreadMessages + mNumPendingUnreadMessages;
+folderInfo->GetNumUnreadMessages(&mNumUnreadMessages);
+}
+nsDBFolderInfo::GetNumUnreadMessages(int32_t *result)
+{
+*result = m_numUnreadMessages;
+}
+nsDBFolderInfo::ChangeNumUnreadMessages(int32_t delta)
+{
+ m_numUnreadMessages += delta;
+}
+nsDBFolderInfo::SetNumUnreadMessages(int32_t numUnreadMessages)
+{
+ m_numUnreadMessages = numUnreadMessages;
+}
 </code></pre>
