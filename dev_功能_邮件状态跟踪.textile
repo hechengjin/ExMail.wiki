@@ -32,4 +32,17 @@ nsDBFolderInfo::SetNumUnreadMessages(int32_t numUnreadMessages)
 {
  m_numUnreadMessages = numUnreadMessages;
 }
+
+
+nsMsgDatabase::AddNewHdrToDB(nsIMsgDBHdr *newHdr, bool notify)
+{
+IsHeaderRead(newHdr, &isRead);
+m_dbFolderInfo->ChangeNumUnreadMessages(1);
+}
+nsMsgDatabase::IsHeaderRead(nsIMsgDBHdr *msgHdr, bool *pRead)
+{
+ uint32_t flags;
+  hdr->GetRawFlags(&flags);
+  *pRead = !!(flags & nsMsgMessageFlags::Read);
+}
 </code></pre>
