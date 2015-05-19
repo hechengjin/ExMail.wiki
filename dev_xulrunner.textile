@@ -1,0 +1,7 @@
+1.编译方法
+<pre><code>
+源码下创建\mozilla\.mozconfig文件
+加入如下内容
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj_xulrunner
+ac_add_options --enable-application=xulrunner
+</code></pre>
