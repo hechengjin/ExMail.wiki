@@ -1,0 +1,2 @@
+https://developer.mozilla.org/presentations/xtech2005/xul/
+https://developer.mozilla.org/zh-CN/docs/Mozilla/Tech/XUL/XUL_Reference
