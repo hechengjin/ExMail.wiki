@@ -1,0 +1,23 @@
+1.js替换掉不规则字符
+<pre><code>
+
+function stripscript(s) 
+{ 
+    //new RegExp("[`~!@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）&mdash;—|{}【】‘；：”“'。，、？]") 
+var pattern = new RegExp("[`~!%\\@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）&mdash;—|{}【】‘；：”“'。，、？]") 
+var rs = ""; 
+for (var i = 0; i < s.length; i++) { 
+rs = rs+s.substr(i, 1).replace(pattern, ''); 
+} 
+return rs; 
+} 
+
+function onInputFileName() {
+     if( args.title == "重命名附件")
+    {
+        var inputvalue = document.getElementById("loginTextbox").value;
+        document.getElementById("loginTextbox").value =  stripscript(inputvalue);
+    }
+     
+}
+</code></pre>
