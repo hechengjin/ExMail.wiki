@@ -21,3 +21,13 @@ function onInputFileName() {
      
 }
 </code></pre>
+
+
+2.检测是否含有特殊字符
+<pre><code>
+   //含特殊字符的文件名不进行解码操作decodeURIComponent
+        var tsChars = new RegExp("[`~!@#$^&*()=|{}':;',\\[\\].<>/?~！@#￥……&*（）&mdash;—|{}【】‘；：”“'。，、？]");
+      var bfindtsChar = false;
+      if ( tsChars.test(this.name) )
+        bfindtsChar = true;
+</code></pre>
