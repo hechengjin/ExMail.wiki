@@ -1,0 +1,42 @@
+1.弹出默认打开程序的跟踪
+<pre><code>
+>	xul.dll!nsExternalAppHandler::OnStartRequest(nsIRequest * request, nsISupports * aCtxt)  行 1594	C++
+ 	xul.dll!nsDocumentOpenInfo::OnStartRequest(nsIRequest * request, nsISupports * aCtxt)  行 273 + 0xa 字节	C++
+ 	xul.dll!nsStreamConverter::FirePendingStartRequest()  行 1156	C++
+ 	xul.dll!mime_output_fn(const char * buf, int size, void * stream_closure)  行 933	C++
+ 	xul.dll!MimeOptions_write(MimeDisplayOptions * opt, nsCString & name, const char * data, int length, bool user_visible_p)  行 1762 + 0xc 字节	C++
+ 	xul.dll!MimeObject_write(MimeObject * obj, const char * output, int length, bool user_visible_p)  行 1797 + 0x15 字节	C++
+ 	xul.dll!MimeExternalObject_parse_decoded_buffer(const char * buf, int size, MimeObject * obj)  行 220 + 0x10 字节	C++
+ 	xul.dll!mime_decode_base64_buffer(MimeDecoderData * data, const char * buffer, int length, int * outSize)  行 302 + 0xd 字节	C++
+ 	xul.dll!MimeDecoderWrite(MimeDecoderData * data, const char * buffer, int size, int * outSize)  行 822 + 0xe 字节	C++
+ 	xul.dll!MimeLeaf_parse_buffer(const char * buffer, int size, MimeObject * obj)  行 153	C++
+ 	xul.dll!MimeExternalObject_parse_buffer(const char * buffer, int size, MimeObject * obj)  行 191 + 0xf 字节	C++
+ 	xul.dll!MimeMultipart_parse_child_line(MimeObject * obj, const char * line, int length, bool first_line_p)  行 658 + 0xc 字节	C++
+ 	xul.dll!MimeMultipart_parse_line(const char * line, int length, MimeObject * obj)  行 299 + 0xb 字节	C++
+ 	xul.dll!convert_and_send_buffer(char * buf, int length, bool convert_newlines_p, int (char *, unsigned int, void *)* per_line_fn, void * closure)  行 152 + 0xa 字节	C++
+ 	xul.dll!mime_LineBuffer(const char * net_buffer, int net_buffer_size, char * * bufferP, int * buffer_sizeP, unsigned int * buffer_fpP, bool convert_newlines_p, int (char *, unsigned int, void *)* per_line_fn, void * closure)  行 240 + 0x12 字节	C++
+ 	xul.dll!MimeObject_parse_buffer(const char * buffer, int size, MimeObject * obj)  行 254 + 0x21 字节	C++
+ 	xul.dll!MimeMessage_parse_line(const char * aLine, int aLength, MimeObject * obj)  行 204 + 0xb 字节	C++
+ 	xul.dll!convert_and_send_buffer(char * buf, int length, bool convert_newlines_p, int (char *, unsigned int, void *)* per_line_fn, void * closure)  行 152 + 0xa 字节	C++
+ 	xul.dll!mime_LineBuffer(const char * net_buffer, int net_buffer_size, char * * bufferP, int * buffer_sizeP, unsigned int * buffer_fpP, bool convert_newlines_p, int (char *, unsigned int, void *)* per_line_fn, void * closure)  行 240 + 0x12 字节	C++
+ 	xul.dll!MimeObject_parse_buffer(const char * buffer, int size, MimeObject * obj)  行 254 + 0x21 字节	C++
+ 	xul.dll!mime_display_stream_write(_nsMIMESession * stream, const char * buf, int size)  行 988 + 0xc 字节	C++
+ 	xul.dll!nsStreamConverter::OnDataAvailable(nsIRequest * request, nsISupports * ctxt, nsIInputStream * aIStream, unsigned int sourceOffset, unsigned int aLength)  行 947 + 0x6 字节	C++
+ 	xul.dll!nsImapCacheStreamListener::OnDataAvailable(nsIRequest * request, nsISupports * aCtxt, nsIInputStream * aInStream, unsigned int aSourceOffset, unsigned int aCount)  行 9504	C++
+ 	xul.dll!nsInputStreamPump::OnStateTransfer()  行 490 + 0x16 字节	C++
+ 	xul.dll!nsInputStreamPump::OnInputStreamReady(nsIAsyncInputStream * stream)  行 372	C++
+ 	xul.dll!nsOutputStreamReadyEvent::Run()  行 83	C++
+ 	xul.dll!nsThread::ProcessNextEvent(bool mayWait, bool * result)  行 624 + 0x6 字节	C++
+ 	xul.dll!NS_ProcessNextEvent_P(nsIThread * thread, bool mayWait)  行 220 + 0xd 字节	C++
+ 	xul.dll!mozilla::ipc::MessagePump::Run(base::MessagePump::Delegate * aDelegate)  行 82 + 0xa 字节	C++
+ 	xul.dll!MessageLoop::RunHandler()  行 202	C++
+ 	xul.dll!MessageLoop::Run()  行 176	C++
+ 	xul.dll!nsBaseAppShell::Run()  行 165	C++
+ 	xul.dll!nsAppShell::Run()  行 232 + 0x6 字节	C++
+ 	xul.dll!nsAppStartup::Run()  行 274	C++
+ 	xul.dll!XREMain::XRE_mainRun()  行 3856 + 0x9 字节	C++
+ 	xul.dll!XREMain::XRE_main(int argc, char * * argv, const nsXREAppData * aAppData)  行 3933 + 0x7 字节	C++
+ 	xul.dll!XRE_main(int argc, char * * argv, const nsXREAppData * aAppData, unsigned int aFlags)  行 4009 + 0x12 字节	C++
+ 	139Mail.exe!do_main(const char * exePath, int argc, char * * argv)  行 112	C++
+
+</code></pre>
