@@ -40,3 +40,11 @@
  	139Mail.exe!do_main(const char * exePath, int argc, char * * argv)  行 112	C++
 
 </code></pre>
+
+2.根据setdefaultDescription查找对应的实现
+<pre><code>
+  *_retval = GetMIMEInfoFromOS(typeToUse, aFileExt, &found).get();
+    mi = GetByExtension(fileExtension, flatType.get()).get();
+if (NS_FAILED(GetDefaultAppInfo(appInfo, defaultDescription,
+                                  getter_AddRefs(defaultApplication)))) {
+</code></pre>
