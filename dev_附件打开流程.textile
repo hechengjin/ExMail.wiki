@@ -47,4 +47,7 @@
     mi = GetByExtension(fileExtension, flatType.get()).get();
 if (NS_FAILED(GetDefaultAppInfo(appInfo, defaultDescription,
                                   getter_AddRefs(defaultApplication)))) {
+
+win7:
+\HKEY_CLASSES_ROOT\Paint.Picture
 </code></pre>
