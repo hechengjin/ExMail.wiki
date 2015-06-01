@@ -22,3 +22,13 @@ nsImapFlagAndUidState.cpp
 
 nsImapMailFolder.cpp
 nsImapMailFolder::GetMsgHdrsToDownload(bool *aMoreToDownload,
+
+
+//一个线程内部，目前分场大小为100，即100封100封的邮件头收取，而中间，每收取100风邮件头，就又收取几封新邮件
+<pre><code>
+nsImapMailFolder::HeaderFetchCompleted(nsIImapProtocol* aProtocol)
+{
+ if (!notifiedBodies)
+      aProtocol->NotifyBodysToDownload(nullptr, 0/*keysToFetch.Length() */);
+}
+</code></pre>
