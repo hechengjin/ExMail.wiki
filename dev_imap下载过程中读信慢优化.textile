@@ -26,6 +26,17 @@ nsImapMailFolder::GetMsgHdrsToDownload(bool *aMoreToDownload,
 
 //一个线程内部，目前分场大小为100，即100封100封的邮件头收取，而中间，每收取100风邮件头，就又收取几封新邮件(一个fetch邮件的url)  /////依然要修改url队列，让点击的先下
 <pre><code>
+
+void nsImapProtocol::HeaderFetchCompleted()
+{
+  if (m_imapMailFolderSink)
+    m_imapMailFolderSink->ParseMsgHdrs(this, m_hdrDownloadCache);
+  m_hdrDownloadCache->ReleaseAll();
+
+  if (m_imapMailFolderSink)
+    m_imapMailFolderSink->HeaderFetchCompleted(this);
+}
+
 nsImapMailFolder::HeaderFetchCompleted(nsIImapProtocol* aProtocol)
 {
  if (!notifiedBodies)
