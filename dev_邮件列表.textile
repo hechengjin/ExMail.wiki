@@ -1,0 +1,58 @@
+1.gFolderDisplay中view的赋值
+<pre><code>
+其它地方的调用
+gFolderDisplay.show(this.curFolderSynView);
+folderDisplay.js中的赋值
+function FolderDisplayWidget(aTabInfo, aMessageDisplayWidget)
+{
+ this.view = new DBViewWrapper(this);
+  this.messageDisplay = aMessageDisplayWidget;
+  this.messageDisplay.folderDisplay = this;
+
+this.tree = null;  // as retrieved by getDocumentElementById
+this.treeBox = null; //The caller is responsible for setting this.
+this.msgWindow = null;
+this.messenger = null;
+}
+FolderDisplayWidget.prototype = {
+...
+makeActive: function FolderDisplayWidget_makeActive(aWasInactive) {
+    gMessageDisplay = this.messageDisplay;
+    gDBView = this.view.dbView;
+    messenger = this.messenger;
+}
+}
+
+
+/////dbViewWrapper.js////////////
+function DBViewWrapper(aListener) {
+ this.listener = aListener;
+ this.displayedFolder = null;
+this.dbView = null;
+  this.search = null;
+}
+DBViewWrapper.prototype = {
+
+ _createView: function DBViewWrapper__createView() {
+ let dbviewContractId = "@mozilla.org/messenger/msgdbview;1?type=";
+  if (this.search.hasSearchTerms)
+        dbviewContractId += "quicksearch";
+      else if (this.showGroupedBySort)
+        dbviewContractId += "group";
+      else if (this.specialViewThreadsWithUnread)
+        dbviewContractId += "threadswithunread";
+      else if (this.specialViewWatchedThreadsWithUnread)
+        dbviewContractId += "watchedthreadswithunread";
+      else
+        dbviewContractId += "threaded";
+     let dbView = Cc[dbviewContractId]
+                   .createInstance(Ci.nsIMsgDBView);
+    dbView.init(this.listener.messenger, this.listener.msgWindow,
+                this.listener.threadPaneCommandUpdater);
+   dbView.open(this.displayedFolder, sortType, sortOrder, viewFlags,
+                  outCount);
+   dbView.sort(sortType, sortOrder);
+    return dbView;
+ }
+}
+</code></pre>
