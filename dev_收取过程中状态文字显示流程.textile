@@ -1,6 +1,18 @@
 1.左下角
  5036=%S 正在接收：邮件标题 %lu（共 %lu 个）
- 
+#define	IMAP_RECEIVING_MESSAGE_HEADERS_OF                                  5036
+nsImapProtocol::FolderMsgDump(uint32_t *msgUids, uint32_t msgCount, nsIMAPeFetchFields fields)
+{
+switch (fields) {
+  case kHeadersRFC822andUid:
+    SetProgressString(IMAP_RECEIVING_MESSAGE_HEADERS_OF);
+}
+ void nsImapProtocol::SetProgressString(int32_t stringId)
+{
+  m_imapServerSink->GetImapStringByID(stringId, m_progressString);
+}
+
+////////////////////////////////
   autosyncProcessProgress=正在下载 %3$S 中第 %1$S 条邮件，共 %2$S 条。
 
 2.右下角
