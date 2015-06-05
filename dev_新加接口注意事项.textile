@@ -37,5 +37,6 @@ NS_IMETHODIMP nsMsgGroupView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
 	*aResult = m_flags[aIndex];
 	return NS_OK;
 }
-
+nsMsgGroupView.h
+NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval);
 </code></pre>
