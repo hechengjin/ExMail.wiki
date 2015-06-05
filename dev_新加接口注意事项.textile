@@ -88,4 +88,11 @@ nsNntpIncomingServer::GetLevel(int32_t index, int32_t *_retval)
     *_retval = 0;
     return NS_OK;
 }
+E:\svn\mailtree\mozilla\toolkit\components\autocomplete\nsAutoCompleteController.cpp
+NS_IMETHODIMP nsAutoCompleteController::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+
 </code></pre>
