@@ -40,3 +40,52 @@ NS_IMETHODIMP nsMsgGroupView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
 nsMsgGroupView.h
 NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval);
 </code></pre>
+
+下面涉及到接口实现的文件都要修改
+<pre><code>
+
+ E:\svn\mailtree\mozilla\layout\xul\base\src\tree\src\nsTreeContentView.cpp
+ NS_IMETHODIMP nsTreeContentView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+
+E:\svn\mailtree\mozilla\content\xul\templates\src\nsXULTreeBuilder.cpp
+NS_IMETHODIMP nsXULTreeBuilder::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+
+E:\svn\mailtree\mozilla\layout\inspector\src\inDOMView.cpp
+NS_IMETHODIMP inDOMView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+E:\svn\mailtree\mozilla\security\manager\ssl\src\nsCertTree.cpp
+NS_IMETHODIMP nsCertTree::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+E:\svn\mailtree\mozilla\security\manager\pki\src\nsASN1Tree.cpp
+NS_IMETHODIMP nsNSSASN1Tree::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+E:\svn\mailtree\mailnews\addrbook\src\nsAbView.cpp
+NS_IMETHODIMP nsAbView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	*_retval = 0;
+	return NS_OK;
+}
+E:\svn\mailtree\mailnews\news\src\nsNntpIncomingServer.cpp
+nsNntpIncomingServer::GetLevel(int32_t index, int32_t *_retval)
+{
+    *_retval = 0;
+    return NS_OK;
+}
+</code></pre>
