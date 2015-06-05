@@ -1,0 +1,41 @@
+1.相关文件变动
+<pre><code>
+手动增加
+\nsITreeView.idl
+interface nsITreeView : nsISupports
+{
+  long getRowFlags(in long rowIndex);
+}
+
+动态生成
+nsITreeView.h
+  /* long getRowFlags (in long rowIndex); */
+  NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval) = 0;
+  NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval); \
+  NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval) { return _to GetRowFlags(rowIndex, _retval); } \
+  NS_IMETHOD GetRowFlags(int32_t rowIndex, int32_t *_retval) { return !_to ? NS_ERROR_NULL_POINTER : _to->GetRowFlags(rowIndex, _retval); } \
+/* long getRowFlags (in long rowIndex); */
+NS_IMETHODIMP nsTreeView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+    return NS_ERROR_NOT_IMPLEMENTED;
+}
+
+根据上面动态生成的内容可以手动在下面相关文件中加入对应的函数实现，注意区分大小写
+nsMsgDBView.cpp
+NS_IMETHODIMP nsMsgDBView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+  *_retval = 0;
+  return NS_OK;
+}
+nsMsgGroupView.cpp
+NS_IMETHODIMP nsMsgGroupView::GetRowFlags(int32_t rowIndex, int32_t *_retval)
+{
+	NS_ENSURE_ARG(aResult);
+	if (!IsValidIndex(aIndex))
+		return NS_MSG_INVALID_DBVIEW_INDEX;
+
+	*aResult = m_flags[aIndex];
+	return NS_OK;
+}
+
+</code></pre>
