@@ -1,0 +1,41 @@
+1.编辑器
+<pre><code>
+gActiveEditor.beginTransaction();
+    var href = jsonrul.shareUrl;
+    /*//文本节点/////
+    
+    var textNode = gActiveEditor.document.createTextNode("test");
+     if (textNode)
+          anchorElement.appendChild(textNode);
+        try {
+          gActiveEditor.insertElementAtSelection(anchorElement, false);
+        } catch (e) {
+          ac.log("Exception occured in InsertElementAtSelection\n");
+          return true;
+        }
+      *///////////////////////////////////
+
+      /*//////插入链接到选中的文本中
+      try {
+         anchorElement.setAttribute("href",href);
+          gActiveEditor.insertLinkAroundSelection(anchorElement);
+        } catch (e) {
+          ac.log("Exception occured in InsertElementAtSelection\n");
+          return true;
+        }
+        */////////////////////////////////////////////
+
+
+         var textNode = gActiveEditor.document.createTextNode("test");
+         anchorElement.setAttribute("href",href);
+        if (textNode)
+          anchorElement.appendChild(textNode);
+        try {
+          gActiveEditor.insertElementAtSelection(anchorElement, false);
+        } catch (e) {
+          ac.log("Exception occured in InsertElementAtSelection\n");
+          return true;
+        }
+
+    gActiveEditor.endTransaction();
+</code></pre>
