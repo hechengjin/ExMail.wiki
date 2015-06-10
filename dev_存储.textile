@@ -1,0 +1,26 @@
+1.存储加解密
+<pre><code>
+bool NS_CMMAILIO::xorEncrypt(string &content, uint64_t bytes)
+{
+    bool ret = false;
+    typedef unsigned char UCHAR;
+
+    const UCHAR key[]={0x1a, 0xab, 0xbc, 0xcf, 0xfb, 0xb1, 0x10, 0x09};
+    uint32_t keyLen=sizeof(key)/sizeof(UCHAR);
+
+    bool isEmpty = content.empty();
+    bool isBytesInValid = (content.size() != bytes) ? true : false;
+    if (isEmpty || isBytesInValid) {
+        return ret;
+    }
+
+    for (uint32_t i=0; i<bytes; i++) {
+        UCHAR uch = content[i];
+        uch ^= key[i%keyLen];
+        content[i] = uch;
+    }
+
+    ret = true;
+    return ret;
+}
+</code></pre>
