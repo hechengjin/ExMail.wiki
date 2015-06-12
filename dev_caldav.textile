@@ -1,0 +1,5 @@
+一般日程服务的通讯协议是http，发送内容为XML串，接收内容为json串。
+采用CalDAV之后，主要有以下变化：
+通讯协议。通讯协议仍为http，只是请求方法稍加扩展。传统http请求方法有GET, POST, HEAD, OPTIONS, PUT, DELETE, TRACE, CONNECT 这8种（我们原先只用了POST一种），而CalDAV增加了REPORT, MKCALENDAR等。
+通讯报文。发送报文不再是我们自定义的XML串，而是分为两种格式。一种是按CalDAV协议约定的XML串，另一种是纯文本键值对，键值以冒号分隔，每组键值以换行分隔。返回报文有时是XML串，有时为空（此时所有信息已包含在返回头里）。
+技术上，可以沿用 nsIXMLHttpRequest 这个XPCOM类，封装和解析XML串可直接使用现成的库，参考https://developer.mozilla.org/en-US/docs/Archive/Web/E4X_tutorial。
