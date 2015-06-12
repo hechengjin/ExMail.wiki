@@ -1,0 +1,33 @@
+1.编辑器中元素相关操作
+<pre><code>
+try {
+      /*
+          var wholeDocRange = gActiveEditor.document.createRange();
+           var rootNode = gActiveEditor.rootElement.QueryInterface(Components.interfaces.nsIDOMNode);
+           wholeDocRange.selectNodeContents(rootNode);
+          gActiveEditor.selection.addRange(wholeDocRange);
+          */
+          //gActiveEditor.selection.removeRange(wholeDocRange);
+          //gActiveEditor.insertElementAtSelection(anchorElement, false);
+         //gActiveEditor.selectAll();
+          //gActiveEditor.collapseToEnd();//选中变色
+    /*      var lastElem = gActiveEditor.getElementOrParentByTagName("BODY",null);
+          alert(lastElem)
+if (lastElem.childNodes.length != 0)
+{
+    lastElem = lastElem.childNodes.item(lastElem.childNodes.length-1);
+}*/
+          gActiveEditor.setCaretAfterElement(gActiveEditor.rootElement.lastChild);
+
+          //var tableElement = gActiveEditor.createElementWithDefaults("table");
+
+         // gActiveEditor.insertElementAtSelection(anchorElement, false);
+         gActiveEditor.insertHTML(gSelFilesmap[key].fileName);
+         //gActiveEditor.insertHTMLWithContext(gSelFilesmap[key].fileName,"","","",null,null,0,false);
+
+      //alert(gActiveEditor) //[xpconnect wrapped (nsISupports, nsIEditor, nsIPlaintextEditor, nsIHTMLEditor, nsIEditorStyleSheets, nsIEditorMailSupport)]
+    } catch (e) {
+      ac.log("Exception occured in InsertElementAtSelection:"+e );
+      return true;
+    }
+</code></pre>
