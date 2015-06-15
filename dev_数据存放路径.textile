@@ -5,3 +5,6 @@ nsToolkitProfileService.cpp
 nsXREDirProvider.cpp
 
 </code></pre>
+
+2.mod for sava data in bin dir.
+only profiles.ini in %appdata%/thunderbird/profiles.ini
