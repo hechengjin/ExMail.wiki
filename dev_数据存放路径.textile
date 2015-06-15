@@ -8,3 +8,9 @@ nsXREDirProvider.cpp
 
 2.mod for sava data in bin dir.
 only profiles.ini in %appdata%/thunderbird/profiles.ini
+
+nsToolkitProfileService.cpp
+nsToolkitProfileService::Init()
+{
+rv = gDirServiceProvider->GetUserAppDataDirectory(getter_AddRefs(mAppData));
+}
