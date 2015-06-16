@@ -1,8 +1,8 @@
 1.涉及到的文件
 <pre><code>
-nsAppRunner.cpp
-nsToolkitProfileService.cpp
-nsXREDirProvider.cpp
+.\mozilla\toolkit\xre\nsAppRunner.cpp
+.\mozilla\toolkit\profile\nsToolkitProfileService.cpp
+.\mozilla\toolkit\xre\nsXREDirProvider.cpp
 
 </code></pre>
 
