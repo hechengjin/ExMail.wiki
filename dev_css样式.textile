@@ -19,3 +19,22 @@
  例子演示：
                    <spacer flex=”1”/>
 </code></pre>
+
+3.图片区域指定
+<pre><code>
+-moz-image-region: rect(top, right, bottom, left);
+
+#button-tag {
+  list-style-image: url("chrome://messenger/skin/icons/mail-toolbar_richinfo.png");
+  -moz-image-region: rect(5px ?px ?px 255px);
+}
+icon是image控件
+ if ("src" in iconAttr) {
+          icon.setAttribute("src", iconAttr.src);
+      } else {
+          icon.style.listStyleImage = iconAttr.listStyleImage;
+          icon.style.MozImageRegion = iconAttr.MozImageRegion;
+      }
+
+
+</code></pre>
