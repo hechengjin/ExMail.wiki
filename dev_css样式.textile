@@ -1,18 +1,16 @@
 1.箱体的基本语法：
-<pre><code>
  <hbox>
-                  <!—horizontal element
-              </hbox>
-              <vbox>
-                   <!—Vertical element
-               </vbox>
-               注释：
-                 hbox元素：用来创建一个水平方向的盒子。每个放在hbox的元素将被水平地排成一行。
-                            Hbox属性：
-                                align属性：控制内部元素的垂直位置，其值有start,center,end,baseline,stretch;
-                                           start 是指box里面的元素靠顶端对齐。
-                                           center 是指 box 里面的元素靠中间对其。
-                                           end 是指 box 里面的元素底端对齐。
-                                           baseline 是指 box 里面的元素按照文本底线对齐。
-                                           sretch  自动扩展
-</code></pre>
+		<!—horizontal element?
+</hbox>
+<vbox>
+     <!—Vertical element?
+ </vbox>
+ 注释：
+   hbox元素：用来创建一个水平方向的盒子。每个放在hbox的元素将被水平地排成一行。
+              Hbox属性：
+                   align属性：控制内部元素的垂直位置，其值有start,center,end,baseline,stretch;
+	                 start 是指box里面的元素靠顶端对齐。
+	                 center 是指 box 里面的元素靠中间对其。
+	                 end 是指 box 里面的元素底端对齐。
+	                 baseline 是指 box 里面的元素按照文本底线对齐。
+	                 sretch  自动扩展
