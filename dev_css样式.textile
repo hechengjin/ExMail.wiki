@@ -1,5 +1,6 @@
 1.箱体的基本语法：
- <hbox>
+<pre><code>
+<hbox>
 		<!—horizontal element?
 </hbox>
 <vbox>
@@ -14,3 +15,4 @@
 	                 end 是指 box 里面的元素底端对齐。
 	                 baseline 是指 box 里面的元素按照文本底线对齐。
 	                 sretch  自动扩展
+</code></pre>
