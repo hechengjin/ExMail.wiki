@@ -73,3 +73,8 @@ dbConnection.beginTransaction();
     };
     dbConnection.commitTransaction()
 </code></pre>
+
+3.同步执行sql查询
+<pre><code>
+sqlCon.executeSimpleSQL
+</code></pre>
