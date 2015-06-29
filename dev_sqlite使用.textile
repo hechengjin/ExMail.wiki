@@ -64,3 +64,12 @@ handleResult: function gloda_ds_cbfh_handleResult(aResultSet) {
     }
   },
 </code></pre>
+
+2.事务执行
+<pre><code>
+dbConnection.beginTransaction();
+    for (var i = 20000; i >= 0; i--) {
+      this.insertAddress2(i);
+    };
+    dbConnection.commitTransaction()
+</code></pre>
